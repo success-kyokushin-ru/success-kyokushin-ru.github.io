@@ -1,0 +1,25 @@
+const fs = require('fs');
+let html = fs.readFileSync('index.html', 'utf8');
+html = html.replace(/Набор детей от 5 лет/g, 'Набор детей от 4–5 лет').replace(/<b>5\+<\/b>/g, '<b>4–5+</b>').replace(/НАБОР ДЕТЕЙ ОТ 5 ЛЕТ/g, 'НАБОР ДЕТЕЙ ОТ 4–5 ЛЕТ');
+html = html.replace('<p class="group-age">ОТ 5 ЛЕТ</p>', '<p class="group-age">ОТ 4–5 ЛЕТ</p>').replace('<h3>ДЕТИ</h3>', '<h3>МЛАДШИЕ ДЕТИ</h3>');
+html = html.replace('Учиться слушать, управлять движением и работать вместе. Знакомство со спортом — постепенно.', 'Базовая ОФП, координация, растяжка, дисциплина и основы техники без жёсткого контакта.').replace('Набор от 5 лет подтверждён', 'Знакомство с карате без жёсткого контакта');
+html = html.replace('<p class="group-age">ВОЗРАСТ УТОЧНЯЕТСЯ</p>', '<p class="group-age">СТАРШИЕ ДЕТИ И ПОДРОСТКИ</p>').replace('<h3>ПОДРОСТКИ</h3>', '<h3>ДЕТИ И ПОДРОСТКИ</h3>');
+html = html.replace('Сосредоточенность, физическая подготовка и осознанная работа над собой.', 'Отработка техники: кихон и ката, спарринги — кумитэ. Подготовка к кю-тестам (аттестациям на пояса) и выездам на турниры.').replace('<span class="">Наличие группы уточните</span>', '<span>Техника, аттестации и турниры</span>');
+html = html.replace('<p class="group-age">УСЛОВИЯ УТОЧНЯЮТСЯ</p>', '<p class="group-age">ЛЮБОЙ УРОВЕНЬ ПОДГОТОВКИ</p>').replace('Возможность начать новый путь и познакомиться с киокушинкай карате.', 'Занятия с нуля и для опытных спортсменов. Развивайте технику, физическую подготовку и уверенность в своих силах.').replace('<span class="">Наличие группы уточните</span>', '<span>Для новичков и опытных</span>');
+const start = html.indexOf('<p class="schedule-intro">');
+const end = html.indexOf('<div id="schedule-results"', start);
+html = html.slice(0,start) + '<p class="schedule-intro">Тренируемся 3 раза в неделю. Дни и время каждой группы появятся здесь.</p>\n' + html.slice(end);
+const gridStart = html.indexOf('<div id="schedule-results"');
+const gridEnd = html.indexOf('<a class="text-link dark-link" href="tel:',gridStart);
+html = html.slice(0,gridStart) + '<div id="schedule-results" class="schedule-grid grid gap-5">\n' + Array.from({length:5},(_,i)=>`<article class="schedule-card"><header><div><h3>Группа ${i+1}</h3></div></header><div class="schedule-times"><div class="schedule-pending"><span>Расписание скоро</span><strong>— : —</strong></div></div><a href="#signup">Записаться <span aria-hidden="true">↗</span></a></article>`).join('\n') + '\n</div>\n' + html.slice(gridEnd);
+html = html.replace('Принимаем детей от 5 лет.', 'Младшие детские группы принимают детей от 4–5 лет.');
+html = html.replace('Расскажите тренеру о своём опыте или о том, что ребёнок раньше не занимался карате. Условия приёма новичков и подходящую группу нужно согласовать перед первым посещением.', 'Нет, можно начать с нуля. Во взрослых группах занимаются и новички, и опытные спортсмены. Перед первым посещением свяжитесь с нами — подберём подходящую группу.');
+html = html.replace('Да, федерация приглашает на пробные тренировки. Заранее свяжитесь с клубом по телефону +7 918 984-35-72, чтобы согласовать время и место. Стоимость пробного занятия уточняется при записи.', 'Да! Пробное занятие для новичков бесплатно. Заранее позвоните по номеру <a href="tel:+79189843572">+7 918 984-35-72</a> или оставьте заявку, чтобы согласовать время и место.');
+html = html.replace('Позвоните нам по номеру <a href="tel:+79189843572">+7 918 984-35-72</a>: расскажем о стоимости занятий и подберём удобное время тренировки. Также можно оставить заявку в <a href="#signup">форме записи</a>.', 'Абонемент на месяц — <strong>2 750 ₽ за 12 занятий</strong>, по 3 тренировки в неделю. Пробное занятие для новичков бесплатно. Дни и время своей группы уточните по телефону <a href="tel:+79189843572">+7 918 984-35-72</a> или в <a href="#signup">форме записи</a>.');
+html = html.replace('Запишись на пробную тренировку и познакомься с киокушинкай карате.', 'Запишись на бесплатную пробную тренировку и познакомься с киокушинкай карате.');
+html = html.replace('</div>\n</div>\n</section>\n<section id="coaches"', '</div>\n<div class="club-pricing"><div><span>ПЕРВЫЙ ШАГ</span><h3>Пробное занятие — бесплатно</h3><p>Для новичков. Познакомьтесь с тренером и форматом занятий.</p></div><div><span>АБОНЕМЕНТ НА МЕСЯЦ</span><h3>2 750 ₽ <small>/ 12 занятий</small></h3><p>3 тренировки в неделю.</p></div><a class="button red" href="#signup">На пробную тренировку ↗</a></div>\n</div>\n</section>\n<section id="coaches"');
+html = html.replace('<div ref=', '<div ref=');
+html = html.replace('<div class="warrior-grid flex flex-nowrap">', '<div class="warrior-grid flex flex-nowrap">');
+// Clear, accessible controls supplement native touch scrolling.
+html = html.replace('<div class="warrior-stage"', '<div class="warrior-navigation"><button type="button" data-warrior-step="-1" aria-label="Предыдущая карточка">←</button><span>Листайте карточки ↔</span><button type="button" data-warrior-step="1" aria-label="Следующая карточка">→</button></div>\n<div class="warrior-stage"');
+fs.writeFileSync('index.html', html);
