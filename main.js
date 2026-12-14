@@ -4,10 +4,10 @@
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const config = window.USPEH_INTEGRATIONS;
+  const config = window.USPEH_INTEGRATIONS || { apiBase:'', manualVkNews:[] };
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const safeURL = value => { try { const u = new URL(value, document.baseURI); return ['https:', 'http:', 'file:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
-  const api = config.apiBase.replace(/\/$/, '');
+  const api = (config.apiBase || '').replace(/\/$/, '');
   const theme = $('.theme-toggle');
   function updateTheme() {
     const dark = document.documentElement.dataset.theme === 'dark';
@@ -46,7 +46,7 @@
   }
 
   function photo(src, label) { return `<div class="photo"><div class="photo-design" aria-hidden="true"><div class="photo-ring"></div><span class="photo-kanji">押忍</span></div><div class="photo-label">${escape(label)}<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small></div>${src ? `<img data-src="${escape(safeURL(src))}" alt="${escape(label)}" loading="lazy">` : ''}</div>`; }
-  if (window.USPEH_TRAINERS.length) {
+  if (window.USPEH_TRAINERS?.length) {
     const grid = document.createElement('div'); grid.className = 'coaches-grid';
     grid.innerHTML = window.USPEH_TRAINERS.map(c => `<article class="coach">${photo(c.image, `Фото тренера: ${c.name}`)}<h3>${escape(c.name)}</h3><p class="coach-rank">${escape(c.role || 'Звание уточняется')}</p><p>${escape(c.description || 'Информация о тренере будет добавлена клубом.')}</p>${c.phone ? `<a class="coach-phone" href="tel:+7${c.phone.replace(/\D/g,'').slice(-10)}">${escape(c.phone)} ↗</a>` : ''}<a class="text-link dark-link" href="#venues">Места занятий ↗</a></article>`).join('');
     $('.coach-pending').replaceWith(grid); initPhotos(grid);
@@ -118,9 +118,10 @@
     const latest = [...items].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
     $$('.vk-category').forEach((section, index) => {
       const posts = latest.filter(p => p.category === (index ? 'tournaments' : 'news'));
+      section.hidden = live && latest.length > 0 && !posts.length;
       $('.vk-empty', section)?.remove();
       $('.vk-grid', section).innerHTML = posts.map(p => `<article class="vk-card"><a href="${escape(safeURL(p.url))}" target="_blank" rel="noopener noreferrer"><div class="vk-image">${p.photo ? `<img src="${escape(safeURL(p.photo))}" alt="Фотография публикации" loading="lazy">` : '<span>Публикация клуба<small>ВКОНТАКТЕ / УСПЕХ</small></span>'}</div><time datetime="${escape(p.date)}">${escape(new Date(p.date).toLocaleDateString('ru-RU'))}</time>${p.title ? `<h4>${escape(p.title)}</h4>` : ''}<p>${escape(p.text)}</p><span class="text-link dark-link">Оригинал публикации ↗</span></a></article>`).join('');
-      if (!posts.length) { const empty = document.createElement('p'); empty.className = 'vk-empty'; empty.textContent = 'Публикации появятся после подключения ленты или добавления материалов клуба.'; section.append(empty); }
+      if (!posts.length && !section.hidden) { const empty = document.createElement('p'); empty.className = 'vk-empty'; empty.textContent = 'Публикации пока недоступны. Все новости можно посмотреть в сообществе ВКонтакте.'; section.append(empty); }
     });
     registerReveals(); window.ScrollTrigger?.refresh();
   }
@@ -200,7 +201,8 @@
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
-  renderSchedule(); loadNews();
+  if (schedule?.schedules) renderSchedule();
+  loadNews();
   if (api) setInterval(() => { if (!document.hidden) loadNews(); }, 300000);
   const copyright = $('.footer-bottom span'); copyright.textContent = `© ${new Date().getFullYear()} Спортивный клуб «Успех»`;
 })();
