@@ -17,6 +17,27 @@
     <meta property="og:description" content="Дисциплина. Характер. Уважение. Первый шаг на татами начинается здесь. Дети от 5 лет, пробные тренировки.">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="assets/css/styles.css?v=20261214-heading-light-2">
+<style>
+/* Совместимость с опубликованной старой таблицей стилей. */
+.footer .footer-main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr);align-items:start;gap:32px 55px;padding:55px 0 24px}
+.footer .footer-main>.footer-intro,.footer .footer-main>.footer-links,.footer .footer-main>.footer-contact{min-width:0;width:auto;order:0}
+.footer .footer-main>.site-credit{grid-column:1/-1;justify-self:end;width:auto;order:0;margin:0;font-size:16px;color:#abb6a6}
+.footer-intro>p{font-size:14px;line-height:1.7;letter-spacing:0;margin:24px 0 0;color:#b8c1b1;max-width:310px}
+.footer-label{display:block;color:#e7685b;font-size:11px;font-weight:700;letter-spacing:1.5px;margin:0 0 20px}
+.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.footer-links a{display:flex;justify-content:space-between;gap:18px;width:100%;font-size:14px;line-height:1.4;border-bottom:1px solid #394238;padding-bottom:10px}
+.footer-links a span{color:#e7685b}
+.footer-contact>p{font-size:14px;line-height:1.5;margin:0 0 12px;color:#b8c1b1}
+.footer-phone{display:inline-flex;gap:12px;align-items:center;font-family:Oswald,Arial,sans-serif;font-size:clamp(24px,2.5vw,34px);font-weight:600;white-space:nowrap;margin-bottom:16px}
+.footer-phone span{color:#e7685b}
+.footer-social{display:block;width:max-content;max-width:100%;font-size:13px;margin:10px 0}
+.footer .footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;font-size:11px}
+.footer .footer-bottom>span:first-child{width:auto}
+.footer-top{margin-left:auto}
+@media(max-width:900px){.footer .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-intro{grid-column:1/-1}}
+@media(max-width:650px){.footer .footer-main{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:40px}.footer-intro{grid-column:auto}.footer .footer-main>.site-credit{justify-self:start}.footer-phone{white-space:normal;overflow-wrap:anywhere}.footer .footer-bottom>span:first-child{width:100%}.footer-top{margin-left:0}}
+#news .vk-category[hidden]{display:none}
+</style>
 <script src="assets/js/theme-init.js">
 </script>
 <script defer src="assets/js/vendor/gsap.min.js">
@@ -913,6 +934,51 @@
 </div>
 </footer>
 </div>
+<script>
+/* Резервная загрузка ленты: работает и если старый main.js ожидает удалённую форму. */
+document.addEventListener('DOMContentLoaded', () => {
+  const note = document.querySelector('#news .vk-note');
+  const categories = [...document.querySelectorAll('#news .vk-category')];
+  const api = window.USPEH_INTEGRATIONS?.apiBase?.replace(/\/$/, '');
+  if (!note || !api || categories.length !== 2) return;
+  const refresh = async () => {
+    try {
+      const response = await fetch(`${api}/api/vk-feed`, { credentials: 'omit' });
+      if (!response.ok) throw new Error('Feed unavailable');
+      const data = await response.json();
+      if (!data.configured || !Array.isArray(data.items)) throw new Error('Feed unavailable');
+      const latest = [...data.items].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,3);
+      for (const [index, section] of categories.entries()) {
+        const posts = latest.filter(post => post.category === (index ? 'tournaments' : 'news'));
+        section.hidden = !!latest.length && !posts.length;
+        const grid = section.querySelector('.vk-grid');
+        grid.replaceChildren();
+        section.querySelector('.vk-empty')?.remove();
+        for (const post of posts) {
+          const card = document.createElement('article'); card.className = 'vk-card';
+          const link = document.createElement('a');
+          try { const url = new URL(post.url); if (url.protocol === 'https:') link.href = url.href; } catch {}
+          link.target = '_blank'; link.rel = 'noopener noreferrer';
+          const picture = document.createElement('div'); picture.className = 'vk-image';
+          if (post.photo) {
+            try { const url = new URL(post.photo); if (url.protocol === 'https:') { const img = document.createElement('img'); img.src = url.href; img.alt = 'Фотография публикации'; img.loading = 'lazy'; picture.append(img); } } catch {}
+          }
+          if (!picture.childNodes.length) picture.textContent = 'Публикация клуба ВКонтакте';
+          const time = document.createElement('time'); time.dateTime = post.date; time.textContent = new Date(post.date).toLocaleDateString('ru-RU');
+          const text = document.createElement('p'); text.textContent = post.text || '';
+          const more = document.createElement('span'); more.className = 'text-link dark-link'; more.textContent = 'Оригинал публикации ↗';
+          link.append(picture,time,text,more); card.append(link); grid.append(card);
+        }
+        if (!posts.length && !section.hidden) { const empty = document.createElement('p'); empty.className = 'vk-empty'; empty.textContent = 'Публикации пока недоступны. Все новости можно посмотреть в сообществе ВКонтакте.'; section.append(empty); }
+      }
+      note.textContent = 'Публикации сообщества клуба ВКонтакте. Обновление каждые 5 минут.';
+      window.ScrollTrigger?.refresh();
+    } catch { if (!document.querySelector('#news .vk-card')) note.textContent = 'Лента временно недоступна. Посмотрите публикации в сообществе ВКонтакте.'; }
+  };
+  refresh();
+  setInterval(() => { if (!document.hidden) refresh(); }, 300000);
+});
+</script>
     
   
 
