@@ -13,7 +13,7 @@
       trainers:group.trainers, phones:group.phones,
     }));
   }));
-  root.innerHTML = `<div class="venue-search-box"><div class="venue-search-top"><div><p class="venue-search-kicker">УСПЕХ / ЛОКАЦИИ</p><h3>НАЙДИ СВОЙ ЗАЛ</h3><p>Поиск по населённому пункту, школе или тренеру.</p></div><span class="venue-search-count" aria-live="polite"></span></div><label class="venue-search-field"><span class="sr-only">Поиск зала</span><input type="search" placeholder="Например: Кропоткин, школа № 2 или Мамои" autocomplete="off"><span aria-hidden="true">⌕</span></label><div class="venue-search-results"></div></div>`;
+  root.innerHTML = `<div class="venue-search-box"><div class="venue-search-top"><div><p class="venue-search-kicker">УСПЕХ / МЕСТА ТРЕНИРОВОК</p><h3>НАЙДИ СВОЙ ЗАЛ</h3><p>Поиск по населённому пункту, школе или тренеру.</p></div><span class="venue-search-count" aria-live="polite"></span></div><label class="venue-search-field"><span class="sr-only">Поиск зала</span><input type="search" placeholder="Например: Кропоткин, школа № 2 или Мамои" autocomplete="off"><span aria-hidden="true">⌕</span></label><div class="venue-search-results"></div></div>`;
   const input = root.querySelector('input');
   const results = root.querySelector('.venue-search-results');
   const count = root.querySelector('.venue-search-count');

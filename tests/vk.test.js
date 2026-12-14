@@ -18,3 +18,7 @@ test('кэширует успешный ответ на пять минут', as
 test('без API-реквизитов честно сообщает о ручном режиме', async () => {
   assert.deepEqual(await createVkFeed({}).getFeed(), { configured: false, updatedAt: null, items: [] });
 });
+test('ошибка VK раскрывает только числовой код без текста ответа', async () => {
+  const feed = createVkFeed({token:'private-token',groupId:'123',fetchImpl:async()=>({ok:true,json:async()=>({error:{error_code:5,error_msg:'private-token'}})})});
+  await assert.rejects(feed.getFeed(),error=>error.vkCode===5 && !error.message.includes('private-token'));
+});

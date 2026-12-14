@@ -12,6 +12,8 @@ window.USPEH_VENUES = [
   { place:'Станица Привольная', groups:[{ trainers:['Мамои Джамал'], locations:[], phones:['8 (918) 187-95-24'] }] },
   { place:'Станица Мирская', groups:[{ trainers:['Акопян Семен'], locations:[], phones:['+7 (918) 338-82-08'] }] },
   { place:'Станица Архангельская', groups:[{ trainers:['Петросян Арман'], locations:[], phones:['+7 (918) 319-80-68'] }] },
+  { place:'Ст. Малороссийский', groups:[{ trainers:['Петросян Арман'], locations:[], phones:['+7 (918) 319-80-68'] }] },
+  { place:'Ст. Хоперская', groups:[{ trainers:['Петросян Арман'], locations:[], phones:['+7 (918) 319-80-68'] }] },
   { place:'Станица Казанская', groups:[{ trainers:['Меробян Арсен'], locations:[], phones:['+7 (918) 116-11-18'] }] },
   { place:'Станица Тбилисская', groups:[{ trainers:['Меробян Арсен'], locations:[], phones:['+7 (918) 116-11-18'] }] },
   { place:'Гулькевичский район', groups:[{ trainers:['Сенсей Капенский Денис Владимирович'], locations:[], phones:['+7 (918) 011-38-67'] }] },
