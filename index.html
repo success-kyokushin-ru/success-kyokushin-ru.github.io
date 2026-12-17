@@ -49,6 +49,70 @@
 <script defer src="data/trainers.js?v=20261217-jamal-photo">
 </script>
 <script defer src="data/venues.js?v=20261217-leadership-photo"></script>
+<script defer>
+/* Портреты доступны на Pages даже если файлы данных ещё старой версии. */
+document.addEventListener('DOMContentLoaded', () => {
+  const portraits = {
+    kapenski:'Капенский Денис1.jpg', merobian:'Меробян Арсен.jpg',
+    petrosian:'Петросян Арман.jpg', karavaev:'Караваев Виталий.jpg',
+    'mamoi-samand':'Мамои Саманд.jpg', 'mamoi-jamal':'джамал.png',
+  };
+  const first = ['kapenski','merobian','petrosian','karavaev','mamoi-samand'];
+  const trainers = window.USPEH_TRAINERS;
+  if (Array.isArray(trainers)) {
+    if (!trainers.some(trainer => trainer.id === 'mamoi-samand')) {
+      trainers.push({ id:'mamoi-samand', name:'Мамои Саманд Айвазович', role:'Тренер', description:'Станица Кавказская · СК «Прометей»', phone:'8 (918) 984-35-72', image:'' });
+    }
+    for (const trainer of trainers) {
+      if (portraits[trainer.id]) trainer.image = `assets/images/${portraits[trainer.id]}`;
+    }
+    const rank = id => first.includes(id) ? first.indexOf(id) : first.length;
+    trainers.sort((a,b) => rank(a.id) - rank(b.id));
+  }
+  if (window.USPEH_LEADERSHIP?.name === 'Мамои Саманд Айвазович') {
+    window.USPEH_LEADERSHIP.image = 'assets/images/Мамои Саманд.jpg';
+    window.USPEH_LEADERSHIP.confirmed = true;
+  }
+  const grid = document.querySelector('#coaches .coaches-grid');
+  if (grid) {
+    for (const card of grid.querySelectorAll('.coach')) {
+      const trainer = trainers?.find(item => item.name === card.querySelector('h3')?.textContent);
+      const photo = card.querySelector('.photo');
+      if (!trainer?.image || !photo || photo.querySelector('img')) continue;
+      const img = document.createElement('img'); img.src = trainer.image; img.alt = `Фото тренера: ${trainer.name}`; img.loading = 'lazy';
+      img.addEventListener('load', () => photo.classList.add('is-loaded'));
+      photo.append(img);
+    }
+    if (![...grid.querySelectorAll('.coach h3')].some(el => el.textContent === 'Мамои Саманд Айвазович')) {
+      const samand = trainers.find(item => item.id === 'mamoi-samand');
+      if (samand) {
+        const card = document.createElement('article'); card.className = 'coach';
+        const photo = document.createElement('div'); photo.className = 'photo editorial-photo';
+        const img = document.createElement('img'); img.src = samand.image; img.alt = `Фото тренера: ${samand.name}`; img.loading = 'lazy';
+        img.addEventListener('load', () => photo.classList.add('is-loaded'));
+        const name = document.createElement('h3'); name.textContent = samand.name;
+        const role = document.createElement('p'); role.className = 'coach-rank'; role.textContent = samand.role;
+        const place = document.createElement('p'); place.textContent = samand.description;
+        const phone = document.createElement('a'); phone.className = 'coach-phone'; phone.href = 'tel:+79189843572'; phone.textContent = `${samand.phone} ↗`;
+        const venues = document.createElement('a'); venues.className = 'text-link dark-link'; venues.href = '#venues'; venues.textContent = 'Места занятий ↗';
+        photo.append(img); card.append(photo,name,role,place,phone,venues);
+        grid.insertBefore(card, grid.children[4] || null);
+      }
+    }
+    for (const id of [...first].reverse()) {
+      const card = [...grid.querySelectorAll('.coach')].find(el => el.querySelector('h3')?.textContent === trainers?.find(t => t.id === id)?.name);
+      if (card) grid.prepend(card);
+    }
+  }
+  const leaderPhoto = document.querySelector('.leadership-card .photo');
+  if (leaderPhoto && !leaderPhoto.querySelector('img')) {
+    const img = document.createElement('img'); img.src = 'assets/images/Мамои Саманд.jpg'; img.alt = 'Мамои Саманд Айвазович'; img.loading = 'lazy';
+    img.addEventListener('load', () => leaderPhoto.classList.add('is-loaded'));
+    leaderPhoto.append(img);
+  }
+  document.querySelector('.leadership-verification')?.remove();
+});
+</script>
 <script defer src="assets/js/venue-search.js?v=20261214-venues-clean"></script>
 <script defer src="assets/js/locations.js"></script>
 <script defer src="data/integrations.js?v=20261214-vk-live">
