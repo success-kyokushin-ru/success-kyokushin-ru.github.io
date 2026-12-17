@@ -6,7 +6,7 @@ window.USPEH_TRAINERS = [
   { id:'petrosian', name:'Петросян Арман', role:'Тренер', description:'Станица Архангельская · ст. Малороссийский · ст. Хоперская', phone:'+7 (918) 319-80-68', image:'assets/images/Петросян Арман.jpg' },
   { id:'karavaev', name:'Караваев Виталий', role:'Тренер', description:'Кропоткин · МБОУ СОШ № 4', phone:'+7 (928) 268-80-85', image:'assets/images/Караваев Виталий.jpg' },
   { id:'mamoi-samand', name:'Мамои Саманд Айвазович', role:'Тренер', description:'Станица Кавказская · СК «Прометей»', phone:'8 (918) 984-35-72', image:'assets/images/Мамои Саманд.jpg' },
-  { id:'mamoi-jamal', name:'Мамои Джамал', role:'Тренер', description:'Кропоткин · станица Привольная', phone:'8 (918) 187-95-24', image:'' },
+  { id:'mamoi-jamal', name:'Мамои Джамал', role:'Тренер', description:'Кропоткин · станица Привольная', phone:'8 (918) 187-95-24', image:'assets/images/джамал.png' },
   { id:'zaguliaev', name:'Загуляев Виталий', role:'Тренер', description:'Кропоткин · МБОУ СОШ № 6 и № 11', phone:'+7 (928) 422-70-67', image:'' },
   { id:'sidorenko', name:'Сидоренко Виктория', role:'Тренер', description:'Станица Кавказская · ул. Ленина, 213. Совместный контакт со Степаняном Хачиком.', phone:'+7 (953) 109-11-98', image:'' },
   { id:'stepanian', name:'Степанян Хачик', role:'Тренер', description:'Станица Кавказская · ул. Ленина, 213. Совместный контакт с Сидоренко Викторией.', phone:'+7 (928) 217-14-70', image:'' },
