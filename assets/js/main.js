@@ -38,12 +38,6 @@
     });
   }
   initPhotos();
-  const schedule = window.USPEH_SCHEDULE;
-  function renderSchedule() {
-    $('#schedule-results').innerHTML = schedule.schedules.map(g => `<article class="schedule-card"><header><div><h3>${escape(g.name)}</h3>${g.age ? `<p>${escape(g.age)}</p>` : ''}</div></header><div class="schedule-times">${g.place || g.trainer ? `<div class="schedule-meta"><span>${escape(g.place || 'Место уточняется')}</span><strong>${escape(g.trainer || 'Тренер уточняется')}</strong></div>` : ''}${g.sessions.length ? g.sessions.map(s => `<div><span>${escape(s.days?.join(', ') || 'Дни уточняются')}</span><strong>${escape(s.start && s.end ? `${s.start}–${s.end}` : 'Время уточняется')}</strong></div>`).join('') : '<div class="schedule-pending"><span>Расписание скоро</span><strong>— : —</strong></div>'}</div><a href="#contacts">Записаться <span aria-hidden="true">↗</span></a></article>`).join('');
-    registerReveals();
-    window.ScrollTrigger?.refresh();
-  }
 
   function photo(src, label) { return `<div class="photo"><div class="photo-design" aria-hidden="true"><div class="photo-ring"></div><span class="photo-kanji">押忍</span></div><div class="photo-label">${escape(label)}<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small></div>${src ? `<img data-src="${escape(safeURL(src))}" alt="${escape(label)}" loading="lazy">` : ''}</div>`; }
   if (window.USPEH_TRAINERS?.length) {
@@ -164,7 +158,6 @@
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
-  if (schedule?.schedules) renderSchedule();
   loadNews();
   if (api) setInterval(() => { if (!document.hidden) loadNews(); }, 300000);
   const copyright = $('.footer-bottom span'); copyright.textContent = `© ${new Date().getFullYear()} Спортивный клуб «Успех»`;

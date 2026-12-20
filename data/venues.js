@@ -12,18 +12,25 @@ window.USPEH_VENUES = [
   { place:'Станица Привольная', groups:[{ trainers:['Мамои Джамал'], locations:[], phones:['8 (918) 187-95-24'] }] },
   { place:'Станица Мирская', groups:[{ trainers:['Акопян Семен'], locations:[], phones:['+7 (918) 338-82-08'] }] },
   { place:'Станица Архангельская', groups:[{ trainers:['Петросян Арман'], locations:[], phones:['+7 (918) 319-80-68'] }] },
-  { place:'Ст. Малороссийский', groups:[{ trainers:['Петросян Арман'], locations:[], phones:['+7 (918) 319-80-68'] }] },
-  { place:'Ст. Хоперская', groups:[{ trainers:['Петросян Арман'], locations:[], phones:['+7 (918) 319-80-68'] }] },
+  { place:'Ст. Малороссийский (Тихорецкий район)', groups:[{ trainers:['Петросян Арман'], locations:[], phones:['+7 (918) 319-80-68'] }] },
+  { place:'Ст. Хоперская (Тихорецкий район)', groups:[{ trainers:['Петросян Арман'], locations:[], phones:['+7 (918) 319-80-68'] }] },
   { place:'Станица Казанская', groups:[{ trainers:['Меробян Арсен'], locations:[], phones:['+7 (918) 116-11-18'] }] },
   { place:'Станица Тбилисская', groups:[{ trainers:['Меробян Арсен'], locations:[], phones:['+7 (918) 116-11-18'] }] },
-  { place:'Гулькевичский район', groups:[{ trainers:['Сенсей Капенский Денис Владимирович'], locations:[], phones:['+7 (918) 011-38-67'] }] },
+  { place:'Станица Майкопская', groups:[{ trainers:['Сенсей Капенский Денис Владимирович'], locations:[], phones:['+7 (918) 011-38-67'] }] },
+  { place:'Станица Венцы', groups:[{ trainers:['Сенсей Капенский Денис Владимирович'], locations:[], phones:['+7 (918) 011-38-67'] }] },
+  { place:'Станица Отрадо-Ольгинская', groups:[{ trainers:['Сенсей Капенский Денис Владимирович'], locations:[], phones:['+7 (918) 011-38-67'] }] },
+  { place:'Ст. Отрадо-Кубанское', groups:[{ trainers:['Сенсей Капенский Денис Владимирович'], locations:[], phones:['+7 (918) 011-38-67'] }] },
+  { place:'Город Гулькевичи', groups:[{ trainers:['Сенсей Капенский Денис Владимирович'], locations:[], phones:['+7 (918) 011-38-67'] }] },
+  { place:'Станица Дмитриевская', groups:[{ trainers:['Омельченко Станислав'], locations:[], phones:['8 (928) 411-86-89'] }] },
+  { place:'Ст. М.Горький', groups:[{ trainers:['Омельченко Станислав'], locations:[], phones:['8 (928) 411-86-89'] }] },
+  { place:'Станица Темижбекская', groups:[{ trainers:['Омельченко Станислав'], locations:[], phones:['8 (928) 411-86-89'] }] },
 ];
 window.USPEH_LEADERSHIP = {
   name:'Мамои Саманд Айвазович',
   role:'Руководитель Федерации киокушинкай карате',
-  confirmed:false, // Изменить только после подтверждения точного ФИО и должности.
+  confirmed:true,
   description:'', // Добавьте согласованную биографию или описание деятельности.
-  image:'', // Например assets/images/federation-leader.webp
+  image:'assets/images/Мамои Саманд.jpg',
   position:'50% 35%',
 };
 window.USPEH_COVER = [
