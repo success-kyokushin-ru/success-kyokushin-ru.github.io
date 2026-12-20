@@ -37,6 +37,9 @@
 @media(max-width:900px){.footer .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-intro{grid-column:1/-1}}
 @media(max-width:650px){.footer .footer-main{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:40px}.footer-intro{grid-column:auto}.footer .footer-main>.site-credit{justify-self:start}.footer-phone{white-space:normal;overflow-wrap:anywhere}.footer .footer-bottom>span:first-child{width:100%}.footer-top{margin-left:0}}
 #news .vk-category[hidden]{display:none}
+.visitor-badge{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 10px;max-width:100%;padding:9px 14px;margin-top:15px;border:1px solid #52604c;border-radius:12px;background:#252c25;color:#cad4c6;font-size:11px;line-height:1.4}
+.visitor-badge-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#e7685b;box-shadow:0 0 10px #e7685b77}
+.visitor-badge strong{color:#f2f2eb;font-size:12px;font-variant-numeric:tabular-nums}
 </style>
 <script src="assets/js/theme-init.js">
 </script>
@@ -44,11 +47,9 @@
 </script>
 <script defer src="assets/js/vendor/ScrollTrigger.min.js">
 </script>
-<script defer src="data/schedule.js">
+<script defer src="data/trainers.js?v=20261220-new-venues">
 </script>
-<script defer src="data/trainers.js?v=20261217-jamal-photo">
-</script>
-<script defer src="data/venues.js?v=20261217-leadership-photo"></script>
+<script defer src="data/venues.js?v=20261220-new-venues"></script>
 <script defer>
 /* Портреты доступны на Pages даже если файлы данных ещё старой версии. */
 document.addEventListener('DOMContentLoaded', () => {
@@ -138,7 +139,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <a href="#venues">Наши залы</a>
 <a href="#coaches">Тренеры</a>
 <a href="#leadership">Руководство</a>
-<a href="#schedule">Расписание</a>
 <a href="#news">События</a>
 <a href="#contacts">Контакты</a>
 </nav>
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <h1>КИОКУШИНКАЙ<br>КАРАТЕ<span class="heading-period">.</span></h1>
 <p class="hero-description">Клуб «Успех» — место, где формируются<br class="desktop-break"> дисциплина, уверенность и характер.</p>
 <div class="hero-actions">
-<a class="inline-flex items-center justify-center button red" href="#contacts">На пробную тренировку <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+<a class="inline-flex items-center justify-center button red" href="#venues">На пробную тренировку <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 <path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.6">
 </path>
 </svg>
@@ -375,24 +375,6 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 </section>
 <section id="leadership" class="section leadership-section"><div class="container"><div class="section-head"><div><p class="eyebrow"><span>極 / ФЕДЕРАЦИЯ</span> ЛЮДИ И ДЕЛО</p><h2>РУКОВОДСТВО<br><span class="outline-heading">ФЕДЕРАЦИИ</span></h2></div></div><article class="leadership-card"></article></div></section>
-<section id="schedule" class="section schedule-section">
-<div class="mx-auto container">
-<p class="eyebrow">
-<span>02 / Р</span> РАСПИСАНИЕ</p>
-<h2>КОГДА <span class="outline-heading">ТРЕНИРУЕМСЯ</span>
-</h2>
-<p class="schedule-intro">Тренируемся 3 раза в неделю. Дни и время каждой группы появятся здесь.</p>
-<div id="schedule-results" class="schedule-grid grid gap-5">
-<article class="schedule-card"><header><div><h3>Группа 1</h3></div></header><div class="schedule-times"><div class="schedule-pending"><span>Расписание скоро</span><strong>— : —</strong></div></div><a href="#contacts">Записаться <span aria-hidden="true">↗</span></a></article>
-<article class="schedule-card"><header><div><h3>Группа 1</h3></div></header><div class="schedule-times"><div class="schedule-pending"><span>Расписание скоро</span><strong>— : —</strong></div></div><a href="#contacts">Записаться <span aria-hidden="true">↗</span></a></article>
-<article class="schedule-card"><header><div><h3>Группа 1</h3></div></header><div class="schedule-times"><div class="schedule-pending"><span>Расписание скоро</span><strong>— : —</strong></div></div><a href="#contacts">Записаться <span aria-hidden="true">↗</span></a></article>
-<article class="schedule-card"><header><div><h3>Группа 1</h3></div></header><div class="schedule-times"><div class="schedule-pending"><span>Расписание скоро</span><strong>— : —</strong></div></div><a href="#contacts">Записаться <span aria-hidden="true">↗</span></a></article>
-<article class="schedule-card"><header><div><h3>Группа 1</h3></div></header><div class="schedule-times"><div class="schedule-pending"><span>Расписание скоро</span><strong>— : —</strong></div></div><a href="#contacts">Записаться <span aria-hidden="true">↗</span></a></article>
-</div>
-<a class="text-link dark-link" href="tel:+79189843572">Обсудить расписание: +7 918 984-35-72 <span aria-hidden="true">↗</span>
-</a>
-</div>
-</section>
 <section id="warrior" class="section warrior-section">
 <div class="mx-auto container">
 <div class="section-head warrior-heading">
@@ -979,7 +961,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <span class="footer-label">НАВИГАЦИЯ</span>
 <a href="#about">О клубе <span aria-hidden="true">↗</span></a>
 <a href="#venues">Залы и тренеры <span aria-hidden="true">↗</span></a>
-<a href="#schedule">Расписание <span aria-hidden="true">↗</span></a>
 <a href="#news">Новости и турниры <span aria-hidden="true">↗</span></a>
 </nav>
 <div class="footer-contact">
@@ -988,6 +969,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <a class="footer-phone" href="tel:+79189843572">+7 918 984-35-72 <span aria-hidden="true">↗</span></a>
 <a class="footer-social" href="https://vk.ru/clubshinkropotkin" target="_blank" rel="noopener noreferrer">Клуб ВКонтакте ↗</a>
 <a class="footer-social" href="https://t.me/kiokushinkrop" target="_blank" rel="noopener noreferrer">Telegram федерации ↗</a>
+<div class="visitor-badge" id="visitor-badge" role="status" aria-live="polite"><span class="visitor-badge-dot" aria-hidden="true"></span><span>Посетили сайт</span><strong id="visitor-count">Нет данных</strong></div>
 </div>
 <span class="site-credit">сайт сделан by <a href="https://t.me/unvaq" target="_blank" rel="noopener noreferrer" aria-label=".dante в Telegram">.dante</a></span>
 </div>
@@ -998,6 +980,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 </footer>
 </div>
+<script defer src="assets/js/visitor-count.js?v=20261220"></script>
 <script>
 /* Резервная загрузка ленты: работает и если старый main.js ожидает удалённую форму. */
 document.addEventListener('DOMContentLoaded', () => {

@@ -1,0 +1,13 @@
+name = "vk-news"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Final GitHub Pages origin (without the repository path).
+ALLOWED_ORIGIN = "https://success-kyokushin-ru.github.io"
+VK_GROUP_ID = "102849235"
+
+[[ratelimits]]
+name = "APPLICATION_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
