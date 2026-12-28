@@ -4,8 +4,15 @@ import fs from 'node:fs';
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 test('статическая страница не использует фреймворки или абсолютные локальные пути', () => {
   assert.doesNotMatch(html, /(?:src|href)=["']\/(?!\/)|localhost|\/src\/|type="module"|react-dom|vite/i);
-  for (const id of ['top','about','groups','coaches','warrior','gallery','news','karate','faq','contacts']) assert.ok(html.includes(`id="${id}"`));
-  assert.equal((html.match(/class="warrior-card /g) || []).length, 5);
+  for (const id of ['top','about','groups','coaches','gallery','news','karate','faq','contacts']) assert.ok(html.includes(`id="${id}"`));
+});
+test('блок «Путь воина» полностью удалён из разметки, стилей и скрипта', () => {
+  const script = fs.readFileSync(new URL('../assets/js/main.js', import.meta.url), 'utf8');
+  const source = fs.readFileSync(new URL('../assets/css/input.css', import.meta.url), 'utf8');
+  const compiled = fs.readFileSync(new URL('../assets/css/styles.css', import.meta.url), 'utf8');
+  for (const text of [html, script, source, compiled]) assert.doesNotMatch(text, /warrior|ПУТЬ ВОИНА|Путь воина/i);
+  assert.doesNotMatch(html, /id="warrior"|href="#warrior"/);
+  assert.match(html, /id="leadership"[\s\S]*<\/section>\s*<section id="gallery"/);
 });
 test('блок заявки удалён, пробная тренировка ведёт к залам, в заголовке только название спорта', () => {
   assert.doesNotMatch(html, /id="signup"|href="#signup"|class="signup-form"/);
@@ -28,7 +35,7 @@ test('три карточки Федерации оформлены в разд�
   const section = html.slice(html.indexOf('<section id="about"'), html.indexOf('<section id="groups"'));
   assert.equal((section.match(/class="federation-anniversary"/g) || []).length, 3);
   assert.match(section, /class="federation-stats"/);
-  const leadership = html.slice(html.indexOf('<section id="leadership"'), html.indexOf('<section id="warrior"'));
+  const leadership = html.slice(html.indexOf('<section id="leadership"'), html.indexOf('<section id="gallery"'));
   assert.doesNotMatch(leadership, /federation-anniversary/);
   assert.match(section, /<strong>23<\/strong><span>ГОДА<\/span>/);
   assert.match(section, /<strong>22<\/strong><span>ЗАЛА<\/span>/);
@@ -53,7 +60,9 @@ test('скрипт не ожидает удалённую форму, а CSS с�
 });
 test('страница сохраняет ленту и сетку футера при старых опубликованных ресурсах', () => {
   assert.match(html, /document\.addEventListener\('DOMContentLoaded', \(\) => \{/);
-  assert.match(html, /const latest = \[\.\.\.data\.items\]\.sort\([\s\S]*?\.slice\(0,3\)/);
+  assert.match(html, /if \(typeof window\.USPEH_REFRESH_NEWS === 'function'\) return;/);
+  assert.match(html, /const latest = \[\.\.\.items\]\.sort\(\(a,b\) => new Date\(b\.date\) - new Date\(a\.date\)\)\.slice\(0,3\)/);
+  assert.match(html, /localStorage\.getItem\(CACHE_KEY\)/);
   assert.match(html, /\.footer \.footer-main\{display:grid/);
 });
 test('первые пять карточек тренеров идут в согласованном порядке с подтверждёнными контактами', () => {
@@ -75,6 +84,24 @@ test('фотография Мамои Джамала привязана к ег�
   const data = fs.readFileSync(new URL('../data/trainers.js', import.meta.url), 'utf8');
   assert.match(data, /name:'Мамои Джамал'[^\n]+image:'assets\/images\/джамал\.png'/);
   assert.ok(fs.existsSync(new URL('../assets/images/джамал.png', import.meta.url)));
+});
+test('фото Виктории, Хачика и Омельченко привязаны к карточкам, адреса Омельченко указаны', () => {
+  const data = fs.readFileSync(new URL('../data/trainers.js', import.meta.url), 'utf8');
+  for (const [id, name, file] of [
+    ['sidorenko', 'Сидоренко Виктория', 'Сидоренко Виктория.jpg'],
+    ['stepanian', 'Степанян Хачик', 'Степанян Хачик.jpg'],
+    ['omelchenko', 'Омельченко Станислав', 'Омельченко Станислав.jpg'],
+  ]) {
+    assert.match(data, new RegExp(`id:'${id}', name:'${name}'[^\\n]+image:'assets/images/${file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'`));
+    assert.ok(fs.existsSync(new URL(`../assets/images/${file}`, import.meta.url)), file);
+  }
+  const omelchenko = data.split('\n').find(line => line.includes("id:'omelchenko'"));
+  for (const part of [
+    'Пос. им. М. Горького', 'СОШ № 8', 'Станица Дмитриевская', 'СОШ № 13',
+    'Станица Темижбекская', 'СОШ № 18', 'Станица Кавказская', 'СОШ № 12',
+    'Ставропольский край, совхоз Темижбекский', 'СОШ № 4',
+  ]) assert.ok(omelchenko.includes(part), part);
+  assert.match(html, /sidorenko:'Сидоренко Виктория\.jpg', stepanian:'Степанян Хачик\.jpg', omelchenko:'Омельченко Станислав\.jpg'/);
 });
 test('страница подставляет опубликованные портреты даже со старыми файлами данных', () => {
   assert.match(html, /'mamoi-jamal':'джамал\.png'/);
@@ -108,7 +135,7 @@ test('все подключённые скрипты, стили, GIF и ико�
 test('production CSS скомпилирован, Tailwind включён', () => {
   const css = fs.readFileSync(new URL('../assets/css/styles.css', import.meta.url), 'utf8');
   assert.doesNotMatch(css, /@tailwind|fonts.googleapis/);
-  assert.ok(css.includes('.flex-nowrap')); assert.ok(css.includes('.warrior-stage'));
+  assert.ok(css.includes('.mx-auto')); assert.ok(css.includes('.grid-cols-1'));
 });
 test('Сизиф использует локальные статичные кадры, а не autoplay GIF', () => {
   assert.match(html, /class="sisyphus-gif"[^>]+src="assets\/gifs\/sisyphus-frames\/000.webp"/);

@@ -39,10 +39,10 @@
   }
   initPhotos();
 
-  function photo(src, label) { return `<div class="photo"><div class="photo-design" aria-hidden="true"><div class="photo-ring"></div><span class="photo-kanji">押忍</span></div><div class="photo-label">${escape(label)}<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small></div>${src ? `<img data-src="${escape(safeURL(src))}" alt="${escape(label)}" loading="lazy">` : ''}</div>`; }
+  function photo(src, label, position) { return `<div class="photo"><div class="photo-design" aria-hidden="true"><div class="photo-ring"></div><span class="photo-kanji">押忍</span></div><div class="photo-label">${escape(label)}<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small></div>${src ? `<img data-src="${escape(safeURL(src))}" alt="${escape(label)}" loading="lazy"${position ? ` style="object-position:${escape(position)}"` : ''}>` : ''}</div>`; }
   if (window.USPEH_TRAINERS?.length) {
     const grid = document.createElement('div'); grid.className = 'coaches-grid';
-    grid.innerHTML = window.USPEH_TRAINERS.map(c => `<article class="coach">${photo(c.image, `Фото тренера: ${c.name}`)}<h3>${escape(c.name)}</h3><p class="coach-rank">${escape(c.role || 'Звание уточняется')}</p><p>${escape(c.description || 'Информация о тренере будет добавлена клубом.')}</p>${c.phone ? `<a class="coach-phone" href="tel:+7${c.phone.replace(/\D/g,'').slice(-10)}">${escape(c.phone)} ↗</a>` : ''}<a class="text-link dark-link" href="#venues">Места занятий ↗</a></article>`).join('');
+    grid.innerHTML = window.USPEH_TRAINERS.map(c => `<article class="coach">${photo(c.image, `Фото тренера: ${c.name}`, c.position)}<h3>${escape(c.name)}</h3><p class="coach-rank">${escape(c.role || 'Звание уточняется')}</p><p>${escape(c.description || 'Информация о тренере будет добавлена клубом.')}</p>${c.phone ? `<a class="coach-phone" href="tel:+7${c.phone.replace(/\D/g,'').slice(-10)}">${escape(c.phone)} ↗</a>` : ''}<a class="text-link dark-link" href="#venues">Места занятий ↗</a></article>`).join('');
     $('.coach-pending').replaceWith(grid); initPhotos(grid);
   }
 
@@ -63,29 +63,111 @@
   dialog.addEventListener('close', () => opener?.focus());
   dialog.addEventListener('keydown', e => { if (e.key === 'ArrowRight') movePhoto(1); if (e.key === 'ArrowLeft') movePhoto(-1); });
 
-  async function jsonFetch(url, options = {}) {
-    const response = await fetch(url, { ...options, signal: AbortSignal.timeout(15000), credentials: 'omit' });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.message || 'Сервис временно недоступен. Свяжитесь с клубом по телефону.');
-    return data;
+  const NEWS_CACHE_KEY = 'uspeh-vk-feed-v1';
+  const NEWS_REFRESH_MS = 5 * 60 * 1000;
+  const NEWS_LAST_GOOD_LIMIT = 20;
+  const newsNote = {
+    live: 'Публикации сообщества клуба ВКонтакте. Обновление каждые 5 минут.',
+    cache: 'Показаны последние загруженные публикации сообщества. Обновление продолжится автоматически.',
+    manual: 'Актуальные публикации — в сообществе клуба ВКонтакте.',
+    unavailable: 'Лента временно недоступна. Актуальные публикации — в сообществе клуба ВКонтакте.',
+  };
+  let newsItems = [], newsTimer = 0, newsLoading = false, newsFailures = 0, newsLastAttempt = 0;
+
+  function normalizeNews(items) {
+    if (!Array.isArray(items)) return [];
+    return items.flatMap(item => {
+      if (!item || typeof item !== 'object') return [];
+      const date = new Date(item.date);
+      const url = safeURL(item.url);
+      if (Number.isNaN(date.getTime()) || !url) return [];
+      return [{
+        id: String(item.id ?? ''),
+        category: item.category === 'tournaments' ? 'tournaments' : 'news',
+        title: String(item.title || ''),
+        text: String(item.text || ''),
+        date: date.toISOString(),
+        url,
+        photo: safeURL(item.photo || ''),
+      }];
+    });
   }
 
-  function renderNews(items, live) {
-    $('.vk-note').textContent = live ? 'Публикации сообщества клуба ВКонтакте. Обновление каждые 5 минут.' : 'Автоматическая лента пока недоступна. Актуальные публикации — в сообществе клуба ВКонтакте.';
+  function readNewsCache() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(NEWS_CACHE_KEY) || 'null');
+      return normalizeNews(saved?.items);
+    } catch { return []; }
+  }
+  function writeNewsCache(items) {
+    try {
+      localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ savedAt: new Date().toISOString(), items: normalizeNews(items).slice(0, NEWS_LAST_GOOD_LIMIT) }));
+    } catch {}
+  }
+
+  function renderNews(items, mode = 'live') {
+    const note = $('.vk-note');
+    if (note) note.textContent = newsNote[mode] || newsNote.unavailable;
     const latest = [...items].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
     $$('.vk-category').forEach((section, index) => {
       const posts = latest.filter(p => p.category === (index ? 'tournaments' : 'news'));
-      section.hidden = live && latest.length > 0 && !posts.length;
+      section.hidden = latest.length > 0 && !posts.length;
       $('.vk-empty', section)?.remove();
       $('.vk-grid', section).innerHTML = posts.map(p => `<article class="vk-card"><a href="${escape(safeURL(p.url))}" target="_blank" rel="noopener noreferrer"><div class="vk-image">${p.photo ? `<img src="${escape(safeURL(p.photo))}" alt="Фотография публикации" loading="lazy">` : '<span>Публикация клуба<small>ВКОНТАКТЕ / УСПЕХ</small></span>'}</div><time datetime="${escape(p.date)}">${escape(new Date(p.date).toLocaleDateString('ru-RU'))}</time>${p.title ? `<h4>${escape(p.title)}</h4>` : ''}<p>${escape(p.text)}</p><span class="text-link dark-link">Оригинал публикации ↗</span></a></article>`).join('');
       if (!posts.length && !section.hidden) { const empty = document.createElement('p'); empty.className = 'vk-empty'; empty.textContent = 'Публикации пока недоступны. Все новости можно посмотреть в сообществе ВКонтакте.'; section.append(empty); }
     });
+    $$('.vk-image img').forEach(img => img.addEventListener('error', () => {
+      const box = img.parentElement;
+      if (!box) return;
+      img.remove();
+      if (box.childNodes.length) return;
+      const fallback = document.createElement('span');
+      fallback.textContent = 'Публикация клуба';
+      const small = document.createElement('small');
+      small.textContent = 'ВКОНТАКТЕ / УСПЕХ';
+      fallback.append(small);
+      box.append(fallback);
+    }, { once:true }));
     registerReveals(); window.ScrollTrigger?.refresh();
   }
+
+  function scheduleNewsRefresh(delay) {
+    clearTimeout(newsTimer);
+    newsTimer = setTimeout(() => {
+      if (document.hidden) { scheduleNewsRefresh(60000); return; }
+      loadNews();
+    }, delay);
+  }
+
   async function loadNews() {
-    if (!api) { renderNews(config.manualVkNews, false); return; }
-    try { const data = await jsonFetch(`${api}/api/vk-feed`); renderNews(data.configured && Array.isArray(data.items) ? data.items : config.manualVkNews, data.configured === true); }
-    catch { renderNews(config.manualVkNews, false); }
+    if (!api || newsLoading) return;
+    newsLoading = true; newsLastAttempt = Date.now(); clearTimeout(newsTimer);
+    try {
+      const response = await fetch(`${api}/api/vk-feed`, { credentials:'omit', cache:'no-store', signal:AbortSignal.timeout(15000) });
+      let data = null;
+      try { data = await response.json(); } catch {}
+      const items = data?.configured === true ? normalizeNews(data.items) : [];
+      if (!response.ok || !items.length) throw new Error('Feed unavailable');
+      newsItems = items;
+      newsFailures = 0;
+      writeNewsCache(items);
+      renderNews(items, 'live');
+      scheduleNewsRefresh(NEWS_REFRESH_MS);
+    } catch {
+      newsFailures++;
+      const fallback = newsItems.length ? newsItems : readNewsCache();
+      const manual = normalizeNews(config.manualVkNews);
+      if (fallback.length) {
+        newsItems = fallback;
+        renderNews(fallback, 'cache');
+      } else if (manual.length) {
+        newsItems = manual;
+        renderNews(manual, 'manual');
+      } else {
+        renderNews([], 'unavailable');
+      }
+      scheduleNewsRefresh(Math.min(NEWS_REFRESH_MS, 30000 * 2 ** Math.min(newsFailures - 1, 4)));
+    } finally { newsLoading = false; }
   }
 
   // Real authored GIF frames, advanced only by scroll. No autoplay or drift.
@@ -107,23 +189,6 @@
 
   let registerRevealsImpl = () => {};
   function registerReveals() { registerRevealsImpl(); }
-  const warriorStage = $('.warrior-stage');
-  function updateWarriorNavigation() {
-    const pinned = warriorStage.classList.contains('is-pinned');
-    $('.warrior-navigation').hidden = pinned;
-    if (!pinned) {
-      $('[data-warrior-step="-1"]').disabled = warriorStage.scrollLeft <= 1;
-      $('[data-warrior-step="1"]').disabled = warriorStage.scrollLeft >= warriorStage.scrollWidth - warriorStage.clientWidth - 1;
-    }
-  }
-  $$('[data-warrior-step]').forEach(button => button.addEventListener('click', () => {
-    const card = $('.warrior-card');
-    const gap = parseFloat(getComputedStyle($('.warrior-grid')).gap) || 0;
-    warriorStage.scrollBy({ left:(card.offsetWidth + gap) * Number(button.dataset.warriorStep), behavior:reduced.matches ? 'instant' : 'smooth' });
-  }));
-  warriorStage.addEventListener('scroll', updateWarriorNavigation, { passive:true });
-  window.addEventListener('resize', updateWarriorNavigation);
-  updateWarriorNavigation();
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     // Keep progress current even when browsers throttle GSAP's animation ticker
@@ -135,30 +200,29 @@
       const observer = new IntersectionObserver(entries => entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         observer.unobserve(entry.target);
-        gsap.from(entry.target, { autoAlpha:0, y:entry.target.matches('.warrior-card') ? 0 : 22, duration:.55, clearProps:'opacity,visibility,transform' });
-        if (entry.target.matches('.warrior-card')) gsap.from($$('.warrior-number,.warrior-kicker,h3,.warrior-photo', entry.target), { opacity:0, y:10, duration:.45, stagger:.06, clearProps:'opacity,transform' });
+        gsap.from(entry.target, { autoAlpha:0, y:22, duration:.55, clearProps:'opacity,visibility,transform' });
       }), { threshold:.08 });
-       registerRevealsImpl = () => $$('main h2,.principles article,.group,.coach,.coach-pending,.venue-card,.venue-place-heading,.leadership-card,.cover-photo,.schedule-card,.gallery-item,.vk-card,.warrior-card,.karate-step,.contacts-details').forEach(el => { if (!seen.has(el)) { seen.add(el); observer.observe(el); } });
+       registerRevealsImpl = () => $$('main h2,.principles article,.group,.coach,.coach-pending,.venue-card,.venue-place-heading,.leadership-card,.cover-photo,.schedule-card,.gallery-item,.vk-card,.karate-step,.contacts-details').forEach(el => { if (!seen.has(el)) { seen.add(el); observer.observe(el); } });
       registerReveals();
       // Complete the push within the first short scroll, while the hero is
       // still visible, rather than stretching nine frames over its full height.
       ScrollTrigger.create({ trigger:$('#top'), start:'top top', end:'+=180', onUpdate:self => drawFrame(self.progress), onRefresh:self => drawFrame(self.progress) });
       return () => { observer.disconnect(); registerRevealsImpl = () => {}; };
     });
-    media.add('(min-width: 768px) and (min-height: 520px) and (prefers-reduced-motion: no-preference)', () => {
-      const stage = $('.warrior-stage'), track = $('.warrior-grid');
-      const distance = () => Math.max(0, track.scrollWidth - stage.clientWidth);
-      stage.scrollLeft = 0; stage.classList.add('is-pinned');
-      updateWarriorNavigation();
-      const tween = gsap.to(track, { x:() => -distance(), ease:'none', scrollTrigger:{ trigger:stage, start:() => `top ${Math.max(32,(innerHeight-stage.offsetHeight)/2)}px`, end:() => `+=${distance()}`, pin:true, pinSpacing:true, scrub:true, anticipatePin:1, invalidateOnRefresh:true } });
-      const focus = e => { const card = e.target.closest('.warrior-card'); if (!card) return; const b = card.getBoundingClientRect(), v = stage.getBoundingClientRect(); if (b.left >= v.left-1 && b.right <= v.right+1) return; window.scrollTo({ top:tween.scrollTrigger.start + Math.min(distance(),card.offsetLeft-track.offsetLeft), behavior:'instant' }); };
-      stage.addEventListener('focusin', focus);
-      return () => { stage.removeEventListener('focusin', focus); stage.classList.remove('is-pinned'); stage.scrollLeft = 0; updateWarriorNavigation(); };
-    });
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
-  loadNews();
-  if (api) setInterval(() => { if (!document.hidden) loadNews(); }, 300000);
+  window.USPEH_REFRESH_NEWS = loadNews;
+  const initialNews = readNewsCache();
+  if (initialNews.length) { newsItems = initialNews; renderNews(initialNews, 'cache'); }
+  else {
+    const manualNews = normalizeNews(config.manualVkNews);
+    if (manualNews.length) { newsItems = manualNews; renderNews(manualNews, 'manual'); }
+  }
+  if (api) {
+    loadNews();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !newsLoading && Date.now() - newsLastAttempt > 60000) loadNews(); });
+    window.addEventListener('online', () => { if (!newsLoading) loadNews(); });
+  }
   const copyright = $('.footer-bottom span'); copyright.textContent = `© ${new Date().getFullYear()} Спортивный клуб «Успех»`;
 })();

@@ -31,12 +31,11 @@ export function normalizeVkPosts(response, groupId) {
   }));
 }
 
-export function createVkFeed({ token, groupId, fetchImpl = fetch, now = Date.now }) {
-  const cache = { data: null, expiresAt: 0 };
+export function createVkFeed({ token, groupId, fetchImpl = fetch, now = Date.now, ttl = 5 * 60 * 1000, retryDelay = 60 * 1000 }) {
+  const cache = { data: null, expiresAt: 0, retryAt: 0 };
+  let pending = null;
   const configured = Boolean(token && /^\d+$/.test(String(groupId || '')));
-  async function getFeed() {
-    if (!configured) return { configured: false, updatedAt: null, items: [] };
-    if (cache.data && now() < cache.expiresAt) return cache.data;
+  async function fetchFeed() {
     const params = new URLSearchParams({ owner_id: `-${groupId}`, count: '20', filter: 'owner', access_token: token, v: '5.199' });
     const response = await fetchImpl(`${VK_API}/wall.get?${params}`, { signal: AbortSignal.timeout(10000) });
     if (!response.ok) {
@@ -47,8 +46,24 @@ export function createVkFeed({ token, groupId, fetchImpl = fetch, now = Date.now
     const json = await response.json();
     const data = { configured: true, updatedAt: new Date(now()).toISOString(), items: normalizeVkPosts(json, groupId) };
     cache.data = data;
-    cache.expiresAt = now() + 5 * 60 * 1000;
+    cache.expiresAt = now() + ttl;
+    cache.retryAt = 0;
     return data;
+  }
+  async function getFeed() {
+    if (!configured) return { configured: false, updatedAt: null, items: [] };
+    if (cache.data && (now() < cache.expiresAt || now() < cache.retryAt)) return cache.data;
+    if (!pending) pending = fetchFeed().finally(() => { pending = null; });
+    try {
+      return await pending;
+    } catch (error) {
+      // Keep serving the last successful feed if VK is temporarily unavailable.
+      if (cache.data) {
+        cache.retryAt = now() + retryDelay;
+        return cache.data;
+      }
+      throw error;
+    }
   }
   return { getFeed, configured };
 }

@@ -224,63 +224,16 @@ html[data-theme="dark"]{color-scheme:dark;background:#101110;color:#ededE7;--lin
 .schedule-empty>span{font-size:34px;color:var(--accent)}
 .schedule-empty p{font-size:13px;line-height:1.9;text-align:left}
 .schedule-empty button{border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 0;font-size:11px}
-/* Warrior values: an editorial spread, not a timeline or a training syllabus. */
-.warrior-section{background:var(--page);overflow:hidden}
-.warrior-heading h2{font-size:clamp(35px,4.8vw,66px);line-height:1.14}
-.warrior-caption{@apply text-center;font-size:10px;color:var(--secondary);line-height:1.9;max-width:540px;margin:-15px auto 35px}
-.warrior-grid{@apply grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
-.warrior-card{border-radius:3px;min-width:0;overflow:hidden}
-.warrior-card-inner{@apply h-full;padding:35px;@apply relative;@apply grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:20px;border:1px solid #ffffff12;transition:transform .3s ease,box-shadow .3s ease}
-.warrior-dark{background:#252923;color:#f1f3eb}
-.warrior-light{background:#eeeee7;color:#2a2e25}
-.warrior-top{@apply flex;@apply items-center;@apply justify-between;gap:20px}
-.warrior-number{font-family:'Oswald',Arial,sans-serif;font-size:72px;line-height:1;letter-spacing:-3px;font-weight:500;color:#6b7460}
-.warrior-light .warrior-number{color:#c6ccbc}
-.warrior-symbol{font-family:serif;font-size:32px;line-height:1;border:1px solid #9ca78b55;padding:9px;color:#b8c3a7;transform:rotate(-4deg)}
-.warrior-light .warrior-symbol{color:#7d886f;border-color:#9ca78b55}
-.warrior-kicker{font-size:9px!important;text-transform:uppercase;letter-spacing:1.4px;color:#ed7869!important;margin:0 0 13px!important;line-height:1.6}
-.warrior-copy h3{font-family:'Oswald',Arial,sans-serif;font-weight:500;font-size:clamp(29px,3.2vw,44px);letter-spacing:-.5px;line-height:1.15;overflow-wrap:anywhere}
-.warrior-copy>p{font-size:13px;line-height:1.85;color:#c4cdb8;max-width:440px;margin:19px 0}
-.warrior-light .warrior-copy>p{color:#657057}
-.warrior-reflection{border-top:1px solid #9ca78b44;margin-top:26px}
-.warrior-reflection summary{@apply flex;@apply justify-between;@apply items-center;gap:20px;font-size:10px;line-height:1.6;padding:15px 0;cursor:pointer;list-style:none}
-.warrior-reflection summary::-webkit-details-marker{display:none}
-.warrior-reflection summary>span{font-size:19px;font-weight:400;transition:transform var(--motion-fast)}
-.warrior-reflection[open] summary>span{transform:rotate(45deg)}
-.warrior-reflection>p{font-size:12px;line-height:1.85;color:#bbc6ae;max-width:440px;margin:0 0 18px}
-.warrior-light .warrior-reflection>p{color:#657057}
-.warrior-photo{margin:0;min-width:0}
-.warrior-photo .photo{height:200px;min-height:0;background:#32392b}
-.warrior-light .warrior-photo .photo{background:#dce1d2;color:#68775b}
-.warrior-light .photo-label{color:#61734f}
-.warrior-light .photo-design{opacity:.6}
-.warrior-photo .photo-label{font-size:11px}
-.warrior-photo .photo-label small{font-size:6px}
-.warrior-photo figcaption{font-size:7px;letter-spacing:1.5px;color:#9daa8d;margin-top:12px;text-align:right}
-.warrior-light .warrior-photo figcaption{color:#7a896b}
-.warrior-discipline,.warrior-spirit{grid-column:span 2}
-.warrior-discipline .warrior-card-inner,.warrior-spirit .warrior-card-inner{grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr;column-gap:55px;padding:43px}
-.warrior-discipline .warrior-top,.warrior-spirit .warrior-top{grid-column:1}
-.warrior-discipline .warrior-photo,.warrior-spirit .warrior-photo{grid-column:2;grid-row:1/3;align-self:stretch;@apply flex;@apply flex-col;justify-content:center}
-.warrior-discipline .warrior-photo .photo,.warrior-spirit .warrior-photo .photo{@apply h-full;min-height:290px}
-.warrior-control{grid-column:span 2;background:#e9ebe1}
-.warrior-control .warrior-card-inner{grid-template-columns:100px 1.2fr 1fr;@apply items-center;gap:30px}
-.warrior-control .warrior-top{@apply flex-col;align-self:stretch;justify-content:space-between}
-.warrior-control .warrior-photo .photo{height:270px}
-.warrior-spirit{background:#292d26;border-left:3px solid var(--accent)}
 /* Single motion vocabulary: short transforms and opacity, no scroll-jacking. */
 .button,.theme-toggle,.header-cta svg,.text-link svg,.gallery-item .photo img,.coach .photo img,.vk-image img{transition:transform var(--motion-fast) ease,background var(--motion-fast) ease,color var(--motion-fast) ease,opacity var(--motion-fast) ease}
 .button:hover{transform:translateY(-2px)}
 .text-link:hover svg,.header-cta:hover svg{transform:translate(2px,-2px)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .warrior-card:hover .warrior-card-inner{transform:translateY(-3px)}
   .gallery-item button:not(:disabled):hover img,.coach:hover .photo img,.vk-card:hover .vk-image img{transform:scale(1.025)}
   .schedule-card:hover{box-shadow:0 12px 25px #181b1512}
 }
 @media(min-width:1250px){.schedule-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){
-  .warrior-card-inner{padding:26px;gap:16px}.warrior-discipline .warrior-card-inner,.warrior-spirit .warrior-card-inner{padding:30px;column-gap:30px}
-  .warrior-control .warrior-card-inner{grid-template-columns:80px 1fr}.warrior-control .warrior-photo{grid-column:1/3}
   .schedule-card header{padding:20px 17px;gap:10px}.schedule-badge{max-width:90px;font-size:6px}.schedule-card h3{font-size:24px}
 }
 @media(max-width:650px){
@@ -293,49 +246,11 @@ html[data-theme="dark"]{color-scheme:dark;background:#101110;color:#ededE7;--lin
   .schedule-grid{grid-template-columns:1fr;gap:18px}.schedule-card header{padding:23px}.schedule-card h3{font-size:28px;max-width:180px}
   .schedule-badge{max-width:115px;font-size:7px}.schedule-results-note{font-size:10px}
   .schedule-empty{@apply flex-wrap;gap:10px 20px;padding:28px 22px;min-height:230px}.schedule-empty p{font-size:12px}.schedule-empty button{flex-basis:100%}
-  .warrior-grid{grid-template-columns:1fr;gap:18px}.warrior-discipline,.warrior-spirit,.warrior-control{grid-column:auto}
-  .warrior-caption{font-size:10px;margin:0 auto 27px}
-  .warrior-card-inner,.warrior-discipline .warrior-card-inner,.warrior-spirit .warrior-card-inner,.warrior-control .warrior-card-inner{padding:27px;@apply flex;@apply flex-col;@apply items-stretch;gap:24px}
-  .warrior-control .warrior-top{flex-direction:row}
-  .warrior-number{font-size:62px}.warrior-copy h3{font-size:34px}.warrior-kicker{font-size:8px!important}
-  .warrior-copy>p{font-size:12px}.warrior-discipline .warrior-photo .photo,.warrior-spirit .warrior-photo .photo,.warrior-control .warrior-photo .photo,.warrior-photo .photo{min-height:0;height:210px}
-  .warrior-reflection summary{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important;animation:none!important}
-  .button:hover,.warrior-card:hover .warrior-card-inner{transform:none}
-}
-
-/* One uninterrupted row at every breakpoint. Native scrolling is the default;
-   pinning is a progressive enhancement on roomy desktop viewports only. */
-.warrior-section{overflow:visible}
-.warrior-stage{@apply relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#dc3d32 #8882;overscroll-behavior-x:contain;padding-bottom:14px;max-width:100%;isolation:isolate}
-.warrior-stage:focus-visible{outline:2px solid var(--red);outline-offset:5px}
-.warrior-stage.is-pinned{@apply overflow-hidden;scroll-snap-type:none;padding-bottom:0}
-.warrior-stage .warrior-grid{@apply flex;flex-flow:row nowrap;gap:18px;width:max-content;align-items:stretch}
-.warrior-stage .warrior-card{flex:0 0 clamp(310px,29vw,380px);width:clamp(310px,29vw,380px);grid-column:auto;scroll-snap-align:start;height:460px;min-height:0}
-.warrior-stage .warrior-card-inner{@apply flex;@apply flex-col;@apply items-stretch;gap:12px;padding:22px;@apply h-full;overflow-y:auto;overscroll-behavior-y:auto;scrollbar-width:thin}
-.warrior-stage .warrior-top{@apply flex;@apply flex-row;@apply items-center;@apply justify-between;align-self:stretch}
-.warrior-stage .warrior-number{font-size:48px}
-.warrior-stage .warrior-copy{flex:1}
-.warrior-stage .warrior-copy h3{font-size:clamp(26px,2.2vw,31px)}
-.warrior-stage .warrior-copy>p{font-size:12px;margin:14px 0;line-height:1.75}
-.warrior-stage .warrior-kicker{font-size:8px!important;margin-bottom:10px!important}
-.warrior-stage .warrior-reflection{margin-top:16px}
-.warrior-stage .warrior-photo{@apply block;flex-shrink:0;align-self:stretch;grid-column:auto;grid-row:auto}
-.warrior-stage .warrior-photo .photo{height:100px;min-height:0}
-.warrior-stage .warrior-photo figcaption{margin-top:9px}
-@media(max-width:1023px),(max-height:599px){
-  .warrior-stage .warrior-card{width:clamp(290px,62vw,360px);flex-basis:clamp(290px,62vw,360px);height:460px;min-height:0}
-}
-@media(max-width:650px){
-  .warrior-stage .warrior-grid{gap:14px}
-  .warrior-stage .warrior-card{width:calc(100vw - 72px);flex-basis:calc(100vw - 72px);height:460px}
-  .warrior-stage .warrior-card-inner{padding:20px;gap:12px}
-  .warrior-stage .warrior-number{font-size:46px}
-  .warrior-stage .warrior-copy h3{font-size:29px;overflow-wrap:anywhere}
-  .warrior-stage .warrior-photo .photo{height:95px}
+  .button:hover{transform:none}
 }
 
 [hidden]{display:none!important}
@@ -464,19 +379,8 @@ html[data-theme="dark"]{color-scheme:dark;background:#101110;color:#ededE7;--lin
 #schedule .schedule-times strong{font-size:20px}
 #schedule .schedule-times span{font-size:10px}
 #schedule .schedule-card>a{margin:8px 16px 16px}
-.warrior-navigation{@apply flex items-center justify-center;gap:20px;margin-bottom:18px}
-.warrior-navigation span{font-size:11px;color:var(--secondary)}
-.warrior-navigation button{border:1px solid var(--line);border-radius:50%;width:44px;height:44px;background:var(--page);color:var(--ink)}
-.warrior-navigation button:disabled{opacity:.3}
-.warrior-stage{min-width:0;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
 @media(max-width:1100px){#schedule .schedule-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:767px){
-  /* Do not nest a vertical scroller inside the horizontal touch target. */
-  .warrior-stage:not(.is-pinned) .warrior-card{height:auto;min-height:460px}
-  .warrior-stage:not(.is-pinned) .warrior-card-inner{height:100%;overflow:visible}
-  .warrior-stage:not(.is-pinned),.warrior-stage:not(.is-pinned) *{touch-action:pan-x pan-y pinch-zoom}
-  .warrior-stage:not(.is-pinned){scroll-snap-type:x mandatory}
-  .warrior-stage:not(.is-pinned) .warrior-card{scroll-snap-stop:always}
   #schedule .schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .club-pricing{padding:22px;align-items:flex-start;flex-direction:column}
 }

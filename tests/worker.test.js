@@ -35,3 +35,50 @@ test('счётчик записывает браузер один раз и во
   }
   assert.equal(seen.size, 2);
 });
+test('лента ВК сохраняет последнюю удачную ленту в KV и отдаёт её при сбое VK', async () => {
+  const originalFetch = globalThis.fetch;
+  const originalCaches = globalThis.caches;
+  const cacheStore = new Map();
+  const kvStore = new Map();
+  const kv = {
+    async get(key, type) { const value = kvStore.get(key); return value == null ? null : type === 'json' ? JSON.parse(value) : value; },
+    async put(key, value) { kvStore.set(key, value); },
+  };
+  globalThis.caches = { default: {
+    async match(request) { return cacheStore.get(request.url)?.clone(); },
+    async put(request, response) { cacheStore.set(request.url, response.clone()); },
+  } };
+  const vkPost = { id: 501, owner_id: -555, date: 1700000000, text: 'Новость клуба', attachments: [] };
+  let vkCalls = 0;
+  globalThis.fetch = async () => {
+    vkCalls++;
+    return new Response(JSON.stringify({ response: { items: [vkPost] } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  };
+  const feedRequest = () => new Request('https://api.example/api/vk-feed', { headers: { Origin: origin } });
+  const pending = [];
+  const ctx = { waitUntil: promise => { pending.push(promise); } };
+  try {
+    const base = { ...env, VK_GROUP_ID: '555' };
+    const first = await worker.fetch(feedRequest(), { ...base, VK_ACCESS_TOKEN: 'token-one', VK_FEED: kv }, ctx);
+    assert.equal(first.status, 200);
+    assert.equal((await first.json()).items[0].id, '501');
+    await Promise.all(pending);
+    assert.match(kvStore.get('vk-feed:last-good') || '', /"id":"501"/);
+
+    cacheStore.clear();
+    globalThis.fetch = async () => { vkCalls++; return new Response('VK is down', { status: 503 }); };
+    const second = await worker.fetch(feedRequest(), { ...base, VK_ACCESS_TOKEN: 'token-two', VK_FEED: kv }, ctx);
+    assert.equal(second.status, 200);
+    const stale = await second.json();
+    assert.equal(stale.stale, true);
+    assert.equal(stale.items[0].id, '501');
+    assert.equal(vkCalls, 2);
+
+    const withoutCache = await worker.fetch(feedRequest(), { ...base, VK_ACCESS_TOKEN: 'token-three' }, ctx);
+    assert.equal(withoutCache.status, 502);
+    assert.deepEqual((await withoutCache.json()).items, []);
+  } finally {
+    globalThis.fetch = originalFetch;
+    globalThis.caches = originalCaches;
+  }
+});

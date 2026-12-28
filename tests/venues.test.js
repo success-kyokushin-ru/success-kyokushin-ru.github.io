@@ -6,11 +6,11 @@ const context={window:{}};
 vm.runInNewContext(fs.readFileSync(new URL('../data/venues.js',import.meta.url),'utf8'),context);
 const data=context.window;
 test('все предоставленные места и контакты сохранены',()=>{
-  assert.equal(data.USPEH_VENUES.length,17);
+  assert.equal(data.USPEH_VENUES.length,18);
   const groups=data.USPEH_VENUES.flatMap(p=>p.groups);
-  assert.equal(groups.length,20);
-  assert.equal(groups.flatMap(g=>g.phones).length,21);
-  assert.equal(groups.flatMap(g=>g.locations).length,7);
+  assert.equal(groups.length,22);
+  assert.equal(groups.flatMap(g=>g.phones).length,23);
+  assert.equal(groups.flatMap(g=>g.locations).length,12);
   for(const place of ['Ст. Малороссийский (Тихорецкий район)','Ст. Хоперская (Тихорецкий район)']) {
     const venue=data.USPEH_VENUES.find(item=>item.place===place);
     assert.ok(venue);
@@ -25,12 +25,19 @@ test('все предоставленные места и контакты со�
     assert.equal(venue.groups[0].phones[0],'+7 (918) 011-38-67');
     assert.equal(venue.groups[0].locations.length,0);
   }
-  for(const place of ['Станица Дмитриевская','Ст. М.Горький','Станица Темижбекская']) {
+  for(const [place, school] of [
+    ['Пос. им. М. Горького','СОШ № 8'],
+    ['Станица Дмитриевская','СОШ № 13'],
+    ['Станица Темижбекская','СОШ № 18'],
+    ['Станица Кавказская','СОШ № 12'],
+    ['Ставропольский край, совхоз Темижбекский','СОШ № 4'],
+  ]) {
     const venue=data.USPEH_VENUES.find(item=>item.place===place);
     assert.ok(venue, place);
-    assert.equal(venue.groups[0].trainers[0],'Омельченко Станислав');
-    assert.equal(venue.groups[0].phones[0],'8 (928) 411-86-89');
-    assert.equal(venue.groups[0].locations.length,0);
+    const group=venue.groups.find(item=>item.trainers.includes('Омельченко Станислав'));
+    assert.ok(group, place);
+    assert.equal(group.phones[0],'8 (928) 411-86-89');
+    assert.deepEqual([...group.locations],[school]);
   }
   for(const group of groups) for(const phone of group.phones) assert.equal(phone.replace(/\D/g,'').length,11);
 });

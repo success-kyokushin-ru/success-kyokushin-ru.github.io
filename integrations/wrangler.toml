@@ -11,3 +11,15 @@ VK_GROUP_ID = "102849235"
 name = "APPLICATION_LIMITER"
 namespace_id = "1001"
 simple = { limit = 5, period = 60 }
+
+# Last successful VK feed. No expiration: it is served if VK is temporarily unavailable
+# and replaced automatically on the next successful refresh.
+[[kv_namespaces]]
+binding = "VK_FEED"
+id = "2a8412f2a82346bf97e7100809357ae6"
+
+# Unique browsers for the footer visitor badge (table: integrations/visitors.sql).
+[[d1_databases]]
+binding = "VISITORS_DB"
+database_name = "uspeh-visitors"
+database_id = "ccb57beb-ce6f-4ae6-a75c-df90119cd010"

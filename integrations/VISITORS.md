@@ -2,20 +2,11 @@
 
 Плашка в подвале показывает количество уникальных браузеров **с момента подключения** базы. Она не знает число людей или предыдущие посещения. Идентификатор браузера хранится в `localStorage` и передаётся только в Worker; при выключенном хранилище или недоступном API отображается «Нет данных».
 
-Чтобы включить счётчик на опубликованном сайте:
+Счётчик включён: база Cloudflare D1 `uspeh-visitors` создана, привязана к Worker как `VISITORS_DB` (см. `wrangler.toml`), таблица `visitors` создана, Worker `vk-news` опубликован.
 
-1. В каталоге `integrations` создайте базу Cloudflare D1: `npx wrangler d1 create uspeh-visitors`.
-2. Добавьте в `wrangler.toml` блок (подставьте `database_id` из вывода команды):
+Как проверить, что счётчик работает:
 
-   ```toml
-   [[d1_databases]]
-   binding = "VISITORS_DB"
-   database_name = "uspeh-visitors"
-   database_id = "<ID из Cloudflare>"
-   ```
+1. Откройте сайт на GitHub Pages (не локально: локальному адресу Worker отвечает 403).
+2. В подвале вместо «Нет данных» появится число. Оно увеличивается на 1 при первом заходе с нового браузера или устройства; повторные заходы из того же браузера число не меняют.
 
-3. Создайте таблицу: `npx wrangler d1 execute uspeh-visitors --remote --file=visitors.sql` (из каталога `integrations`).
-4. Опубликуйте Worker: `npx wrangler deploy` (из того же каталога).
-5. Опубликуйте `index.html`, `assets/js/visitor-count.js` и `assets/css/styles.css` на GitHub Pages с сохранением путей.
-
-Без шагов 1–4 числовое значение на сайте не появится. Никакие токены не нужно добавлять в файлы сайта.
+Если нужно пересоздать базу с нуля: `npx wrangler d1 create uspeh-visitors`, подставить новый `database_id` в `wrangler.toml`, затем `npx wrangler d1 execute uspeh-visitors --remote --file=visitors.sql` и `npx wrangler deploy` из каталога `integrations`. Никакие токены не нужно добавлять в файлы сайта.

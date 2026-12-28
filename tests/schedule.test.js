@@ -13,6 +13,11 @@ test('пять редактируемых блоков расписания бе
 test('фильтров вымышленных категорий нет в странице', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.doesNotMatch(html, /schedule-filters|Профессиональная подготовка|Любители/);
-  assert.match(html, /2 750 ₽/); assert.doesNotMatch(html, /class="club-pricing"/);
+  assert.match(html, /2 000 ₽/); assert.doesNotMatch(html, /2 750 ₽/); assert.doesNotMatch(html, /class="club-pricing"/);
+  assert.doesNotMatch(html, /id="membership"|membership-card|membership-note/);
+  assert.match(html, /Абонемент на месяц — <strong>2 000 ₽ за 12 занятий<\/strong>/);
+  const css = fs.readFileSync(new URL('../assets/css/input.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /\.membership-/);
+  assert.ok(!fs.readFileSync(new URL('../assets/css/styles.css', import.meta.url), 'utf8').includes('membership-'));
   assert.ok(schedules.every(group => group.name === 'Группа 1'));
 });

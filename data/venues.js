@@ -8,6 +8,7 @@ window.USPEH_VENUES = [
   { place:'Станица Кавказская', groups:[
     { trainers:['Сенсей Мамои Саманд Айвазович'], locations:['СК «Прометей»'], phones:['8 (918) 984-35-72'] },
     { trainers:['Сидоренко Виктория','Степанян Хачик'], locations:['Ул. Ленина, 213'], phones:['+7 (953) 109-11-98','+7 (928) 217-14-70'] },
+    { trainers:['Омельченко Станислав'], locations:['СОШ № 12'], phones:['8 (928) 411-86-89'] },
   ] },
   { place:'Станица Привольная', groups:[{ trainers:['Мамои Джамал'], locations:[], phones:['8 (918) 187-95-24'] }] },
   { place:'Станица Мирская', groups:[{ trainers:['Акопян Семен'], locations:[], phones:['+7 (918) 338-82-08'] }] },
@@ -21,9 +22,10 @@ window.USPEH_VENUES = [
   { place:'Станица Отрадо-Ольгинская', groups:[{ trainers:['Сенсей Капенский Денис Владимирович'], locations:[], phones:['+7 (918) 011-38-67'] }] },
   { place:'Ст. Отрадо-Кубанское', groups:[{ trainers:['Сенсей Капенский Денис Владимирович'], locations:[], phones:['+7 (918) 011-38-67'] }] },
   { place:'Город Гулькевичи', groups:[{ trainers:['Сенсей Капенский Денис Владимирович'], locations:[], phones:['+7 (918) 011-38-67'] }] },
-  { place:'Станица Дмитриевская', groups:[{ trainers:['Омельченко Станислав'], locations:[], phones:['8 (928) 411-86-89'] }] },
-  { place:'Ст. М.Горький', groups:[{ trainers:['Омельченко Станислав'], locations:[], phones:['8 (928) 411-86-89'] }] },
-  { place:'Станица Темижбекская', groups:[{ trainers:['Омельченко Станислав'], locations:[], phones:['8 (928) 411-86-89'] }] },
+  { place:'Станица Дмитриевская', groups:[{ trainers:['Омельченко Станислав'], locations:['СОШ № 13'], phones:['8 (928) 411-86-89'] }] },
+  { place:'Пос. им. М. Горького', groups:[{ trainers:['Омельченко Станислав'], locations:['СОШ № 8'], phones:['8 (928) 411-86-89'] }] },
+  { place:'Станица Темижбекская', groups:[{ trainers:['Омельченко Станислав'], locations:['СОШ № 18'], phones:['8 (928) 411-86-89'] }] },
+  { place:'Ставропольский край, совхоз Темижбекский', groups:[{ trainers:['Омельченко Станислав'], locations:['СОШ № 4'], phones:['8 (928) 411-86-89'] }] },
 ];
 window.USPEH_LEADERSHIP = {
   name:'Мамои Саманд Айвазович',
@@ -34,7 +36,8 @@ window.USPEH_LEADERSHIP = {
   position:'50% 35%',
 };
 window.USPEH_COVER = [
-  { label:'В ЗАЛЕ / УСПЕХ', title:'Место, где растёт характер', image:'', position:'50% 50%' },
-  { label:'ТЕХНИКА / ДВИЖЕНИЕ', title:'Работа над собой', image:'', position:'50% 50%' },
-  { label:'КОМАНДА / ПОДДЕРЖКА', title:'Сильнее вместе', image:'', position:'50% 50%' },
+  // Для первого слота image служит постером, а video — зацикленным роликом без звука.
+  { label:'В ЗАЛЕ / УСПЕХ', title:'Место, где растёт характер', image:'assets/images/dojo-training-poster.jpg', video:'assets/video/dojo-training.mp4', position:'50% 42%' },
+  { label:'ТЕХНИКА / ДВИЖЕНИЕ', title:'Работа над собой', image:'assets/images/cover-self-work.jpg', position:'50% 40%' },
+  { label:'КОМАНДА / ПОДДЕРЖКА', title:'Сильнее вместе', image:'assets/images/cover-together.jpg', position:'50% 48%' },
 ];
