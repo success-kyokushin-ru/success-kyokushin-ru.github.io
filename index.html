@@ -16,7 +16,7 @@
     <meta property="og:title" content="Успех — киокушинкай карате в Краснодарском крае">
     <meta property="og:description" content="Дисциплина. Характер. Уважение. Первый шаг на татами начинается здесь. Дети от 5 лет, пробные тренировки.">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261228-club-photos">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261228-clean">
 <style>
 /* Совместимость с опубликованной старой таблицей стилей. */
 .footer .footer-main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr);align-items:start;gap:32px 55px;padding:55px 0 24px}
@@ -47,9 +47,9 @@
 </script>
 <script defer src="assets/js/vendor/ScrollTrigger.min.js">
 </script>
-<script defer src="data/trainers.js?v=20261220-new-venues">
+<script defer src="data/trainers.js?v=20261228-trainer-photos">
 </script>
-<script defer src="data/venues.js?v=20261228-club-photos"></script>
+<script defer src="data/venues.js?v=20261228-trainer-venues"></script>
 <script defer>
 /* Портреты доступны на Pages даже если файлы данных ещё старой версии. */
 document.addEventListener('DOMContentLoaded', () => {
@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
     kapenski:'Капенский Денис1.jpg', merobian:'Меробян Арсен.jpg',
     petrosian:'Петросян Арман.jpg', karavaev:'Караваев Виталий.jpg',
     'mamoi-samand':'Мамои Саманд.jpg', 'mamoi-jamal':'джамал.png',
+    sidorenko:'Сидоренко Виктория.jpg', stepanian:'Степанян Хачик.jpg', omelchenko:'Омельченко Станислав.jpg',
   };
   const first = ['kapenski','merobian','petrosian','karavaev','mamoi-samand'];
   const trainers = window.USPEH_TRAINERS;
@@ -81,6 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const photo = card.querySelector('.photo');
       if (!trainer?.image || !photo || photo.querySelector('img')) continue;
       const img = document.createElement('img'); img.src = trainer.image; img.alt = `Фото тренера: ${trainer.name}`; img.loading = 'lazy';
+      if (trainer.position) img.style.objectPosition = trainer.position;
       img.addEventListener('load', () => photo.classList.add('is-loaded'));
       photo.append(img);
     }
@@ -141,10 +143,10 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script defer src="assets/js/venue-search.js?v=20261214-venues-clean"></script>
 <script defer src="assets/js/locations.js?v=20261228-club-photos"></script>
-<script defer src="data/integrations.js?v=20261214-vk-live">
+<script defer src="data/integrations.js?v=20261228-vk-persist">
 </script>
 <script defer src="data/sisyphus.js"></script>
-<script defer src="assets/js/main.js?v=20261214-latest-three-2">
+<script defer src="assets/js/main.js?v=20261228-trainer-photos">
 </script>
 </head>
   <body>
@@ -405,251 +407,6 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 </section>
 <section id="leadership" class="section leadership-section"><div class="container"><div class="section-head"><div><p class="eyebrow"><span>極 / ФЕДЕРАЦИЯ</span> ЛЮДИ И ДЕЛО</p><h2>РУКОВОДСТВО<br><span class="outline-heading">ФЕДЕРАЦИИ</span></h2></div></div><article class="leadership-card"></article></div></section>
-<section id="warrior" class="section warrior-section">
-<div class="mx-auto container">
-<div class="section-head warrior-heading">
-<div>
-<p class="eyebrow">
-<span>道</span> ПУТЬ ВОИНА</p>
-<h2>СИЛА НЕ ДАЁТСЯ.<br>
-<span class="outline-heading">ОНА ВЫРАБАТЫВАЕТСЯ.</span>
-</h2>
-</div>
-<p class="section-intro">Киокушинкай — это не только техника боя. Это путь постоянной работы над собой.</p>
-</div>
-<p class="warrior-caption">Пять ценностей. Не ступени и не нормативы — ориентиры в зале и за его пределами.</p>
-<div class="warrior-navigation"><button type="button" data-warrior-step="-1" aria-label="Предыдущая карточка">←</button><span>Листайте карточки ↔</span><button type="button" data-warrior-step="1" aria-label="Следующая карточка">→</button></div>
-<div class="warrior-stage" tabindex="0" role="region" aria-label="Пять ценностей киокушинкай. Горизонтальная лента карточек">
-<div class="warrior-grid flex flex-nowrap">
-<article class="warrior-card warrior-discipline warrior-dark">
-<div class="warrior-card-inner">
-<div class="warrior-top">
-<span class="warrior-number">01</span>
-<span class="warrior-symbol" aria-hidden="true">道</span>
-</div>
-<div class="warrior-copy">
-<p class="warrior-kicker">Каждый раз — заново.</p>
-<h3>ДИСЦИПЛИНА</h3>
-<p>Умение работать над собой, соблюдать правила и не бросать начатое.</p>
-<details class="warrior-reflection">
-<summary>В повседневной практике <span aria-hidden="true">+</span>
-</summary>
-<p>Не ждать идеального настроения. Вернуться к практике и сделать следующий осознанный шаг.</p>
-</details>
-</div>
-<figure class="warrior-photo">
-<div class="photo  ">
-<div class="photo-design" aria-hidden="true">
-<div class="photo-ring">
-</div>
-<div class="photo-cross cross-one">
-</div>
-<div class="photo-cross cross-two">
-</div>
-<span class="photo-kanji">押忍</span>
-</div>
-<div class="photo-label">
-<svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<rect x="3" y="3" width="18" height="18" rx="1" stroke="currentColor">
-</rect>
-<circle cx="8" cy="8" r="1.5" stroke="currentColor">
-</circle>
-<path d="m3 17 6-6 4 4 3-3 5 5" stroke="currentColor">
-</path>
-</svg>
-<span>Фото тренировки<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small>
-</span>
-</div>
-<img alt="Фото тренировки" loading="lazy" data-photo-slot="assets/images/warrior/discipline.webp">
-</div>
-<figcaption>ПРАКТИКА / УСПЕХ</figcaption>
-</figure>
-</div>
-</article>
-<article class="warrior-card warrior-respect warrior-light">
-<div class="warrior-card-inner">
-<div class="warrior-top">
-<span class="warrior-number">02</span>
-<span class="warrior-symbol" aria-hidden="true">礼</span>
-</div>
-<div class="warrior-copy">
-<p class="warrior-kicker">Сильный видит другого.</p>
-<h3>УВАЖЕНИЕ</h3>
-<p>Уважение к тренеру, сопернику, товарищам и самому себе.</p>
-<details class="warrior-reflection">
-<summary>В повседневной практике <span aria-hidden="true">+</span>
-</summary>
-<p>Слышать замечание. Беречь партнёра. Признавать чужую работу так же, как свою.</p>
-</details>
-</div>
-<figure class="warrior-photo">
-<div class="photo  ">
-<div class="photo-design" aria-hidden="true">
-<div class="photo-ring">
-</div>
-<div class="photo-cross cross-one">
-</div>
-<div class="photo-cross cross-two">
-</div>
-<span class="photo-kanji">押忍</span>
-</div>
-<div class="photo-label">
-<svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<rect x="3" y="3" width="18" height="18" rx="1" stroke="currentColor">
-</rect>
-<circle cx="8" cy="8" r="1.5" stroke="currentColor">
-</circle>
-<path d="m3 17 6-6 4 4 3-3 5 5" stroke="currentColor">
-</path>
-</svg>
-<span>Фото работы с партнёром<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small>
-</span>
-</div>
-<img alt="Фото работы с партнёром" loading="lazy" data-photo-slot="assets/images/warrior/respect.webp">
-</div>
-<figcaption>ПРАКТИКА / УСПЕХ</figcaption>
-</figure>
-</div>
-</article>
-<article class="warrior-card warrior-endurance warrior-dark">
-<div class="warrior-card-inner">
-<div class="warrior-top">
-<span class="warrior-number">03</span>
-<span class="warrior-symbol" aria-hidden="true">力</span>
-</div>
-<div class="warrior-copy">
-<p class="warrior-kicker">Не быстрее. Дальше.</p>
-<h3>ВЫНОСЛИВОСТЬ</h3>
-<p>Постепенное развитие физических возможностей и умения преодолевать трудности.</p>
-<details class="warrior-reflection">
-<summary>В повседневной практике <span aria-hidden="true">+</span>
-</summary>
-<p>Нагрузка должна соответствовать подготовке. Умение восстановиться — тоже часть работы над собой.</p>
-</details>
-</div>
-<figure class="warrior-photo">
-<div class="photo  ">
-<div class="photo-design" aria-hidden="true">
-<div class="photo-ring">
-</div>
-<div class="photo-cross cross-one">
-</div>
-<div class="photo-cross cross-two">
-</div>
-<span class="photo-kanji">押忍</span>
-</div>
-<div class="photo-label">
-<svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<rect x="3" y="3" width="18" height="18" rx="1" stroke="currentColor">
-</rect>
-<circle cx="8" cy="8" r="1.5" stroke="currentColor">
-</circle>
-<path d="m3 17 6-6 4 4 3-3 5 5" stroke="currentColor">
-</path>
-</svg>
-<span>Фото физической подготовки<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small>
-</span>
-</div>
-<img alt="Фото физической подготовки" loading="lazy" data-photo-slot="assets/images/warrior/endurance.webp">
-</div>
-<figcaption>ПРАКТИКА / УСПЕХ</figcaption>
-</figure>
-</div>
-</article>
-<article class="warrior-card warrior-control warrior-light">
-<div class="warrior-card-inner">
-<div class="warrior-top">
-<span class="warrior-number">04</span>
-<span class="warrior-symbol" aria-hidden="true">心</span>
-</div>
-<div class="warrior-copy">
-<p class="warrior-kicker">Спокойствие — это действие.</p>
-<h3>САМООБЛАДАНИЕ</h3>
-<p>Умение контролировать эмоции, сохранять концентрацию и принимать решения.</p>
-<details class="warrior-reflection">
-<summary>В повседневной практике <span aria-hidden="true">+</span>
-</summary>
-<p>Замечать своё состояние. Сохранять внимание к правилам, даже когда непросто.</p>
-</details>
-</div>
-<figure class="warrior-photo">
-<div class="photo  ">
-<div class="photo-design" aria-hidden="true">
-<div class="photo-ring">
-</div>
-<div class="photo-cross cross-one">
-</div>
-<div class="photo-cross cross-two">
-</div>
-<span class="photo-kanji">押忍</span>
-</div>
-<div class="photo-label">
-<svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<rect x="3" y="3" width="18" height="18" rx="1" stroke="currentColor">
-</rect>
-<circle cx="8" cy="8" r="1.5" stroke="currentColor">
-</circle>
-<path d="m3 17 6-6 4 4 3-3 5 5" stroke="currentColor">
-</path>
-</svg>
-<span>Фото работы на татами<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small>
-</span>
-</div>
-<img alt="Фото работы на татами" loading="lazy" data-photo-slot="assets/images/warrior/control.webp">
-</div>
-<figcaption>ПРАКТИКА / УСПЕХ</figcaption>
-</figure>
-</div>
-</article>
-<article class="warrior-card warrior-spirit warrior-dark">
-<div class="warrior-card-inner">
-<div class="warrior-top">
-<span class="warrior-number">05</span>
-<span class="warrior-symbol" aria-hidden="true">志</span>
-</div>
-<div class="warrior-copy">
-<p class="warrior-kicker">Продолжать быть учеником.</p>
-<h3>СИЛА ДУХА</h3>
-<p>Способность продолжать развиваться, учиться на ошибках и не останавливаться на достигнутом.</p>
-<details class="warrior-reflection">
-<summary>В повседневной практике <span aria-hidden="true">+</span>
-</summary>
-<p>Ошибка не определяет человека. Важно то, что он делает после неё: слушает, пробует и учится.</p>
-</details>
-</div>
-<figure class="warrior-photo">
-<div class="photo  ">
-<div class="photo-design" aria-hidden="true">
-<div class="photo-ring">
-</div>
-<div class="photo-cross cross-one">
-</div>
-<div class="photo-cross cross-two">
-</div>
-<span class="photo-kanji">押忍</span>
-</div>
-<div class="photo-label">
-<svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<rect x="3" y="3" width="18" height="18" rx="1" stroke="currentColor">
-</rect>
-<circle cx="8" cy="8" r="1.5" stroke="currentColor">
-</circle>
-<path d="m3 17 6-6 4 4 3-3 5 5" stroke="currentColor">
-</path>
-</svg>
-<span>Командное фото<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small>
-</span>
-</div>
-<img alt="Командное фото" loading="lazy" data-photo-slot="assets/images/warrior/spirit.webp">
-</div>
-<figcaption>ПРАКТИКА / УСПЕХ</figcaption>
-</figure>
-</div>
-</article>
-</div>
-</div>
-</div>
-</section>
 <section id="gallery" class="section gallery-section">
 <div class="mx-auto container">
 <div class="section-head">
@@ -1012,48 +769,68 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 <script defer src="assets/js/visitor-count.js?v=20261220"></script>
 <script>
-/* Резервная загрузка ленты: работает и если старый main.js ожидает удалённую форму. */
+/* Резервная загрузка ленты: работает, только если основной main.js старый и не умеет сам хранить новости. */
 document.addEventListener('DOMContentLoaded', () => {
+  if (typeof window.USPEH_REFRESH_NEWS === 'function') return;
   const note = document.querySelector('#news .vk-note');
   const categories = [...document.querySelectorAll('#news .vk-category')];
   const api = window.USPEH_INTEGRATIONS?.apiBase?.replace(/\/$/, '');
-  if (!note || !api || categories.length !== 2) return;
+  if (!note || categories.length !== 2) return;
+  const CACHE_KEY = 'uspeh-vk-feed-v1';
+  const readCache = () => {
+    try { const saved = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); return Array.isArray(saved?.items) ? saved.items.filter(post => post && post.url && !Number.isNaN(new Date(post.date).getTime())) : []; }
+    catch { return []; }
+  };
+  const saveCache = items => { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt:new Date().toISOString(), items:items.slice(0,20) })); } catch {} };
+  const paint = (items, live) => {
+    const latest = [...items].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,3);
+    for (const [index, section] of categories.entries()) {
+      const posts = latest.filter(post => post.category === (index ? 'tournaments' : 'news'));
+      section.hidden = latest.length > 0 && !posts.length;
+      const grid = section.querySelector('.vk-grid');
+      grid.replaceChildren();
+      section.querySelector('.vk-empty')?.remove();
+      for (const post of posts) {
+        const card = document.createElement('article'); card.className = 'vk-card';
+        const link = document.createElement('a');
+        try { const url = new URL(post.url); if (url.protocol === 'https:') link.href = url.href; } catch {}
+        link.target = '_blank'; link.rel = 'noopener noreferrer';
+        const picture = document.createElement('div'); picture.className = 'vk-image';
+        if (post.photo) {
+          try { const url = new URL(post.photo); if (url.protocol === 'https:') { const img = document.createElement('img'); img.src = url.href; img.alt = 'Фотография публикации'; img.loading = 'lazy'; picture.append(img); } } catch {}
+        }
+        if (!picture.childNodes.length) picture.textContent = 'Публикация клуба ВКонтакте';
+        const time = document.createElement('time'); time.dateTime = post.date; time.textContent = new Date(post.date).toLocaleDateString('ru-RU');
+        const text = document.createElement('p'); text.textContent = post.text || '';
+        const more = document.createElement('span'); more.className = 'text-link dark-link'; more.textContent = 'Оригинал публикации ↗';
+        link.append(picture,time,text,more); card.append(link); grid.append(card);
+      }
+      if (!posts.length && !section.hidden) { const empty = document.createElement('p'); empty.className = 'vk-empty'; empty.textContent = 'Публикации пока недоступны. Все новости можно посмотреть в сообществе ВКонтакте.'; section.append(empty); }
+    }
+    note.textContent = live ? 'Публикации сообщества клуба ВКонтакте. Обновление каждые 5 минут.' : 'Показаны последние загруженные публикации сообщества. Обновление продолжится автоматически.';
+    window.ScrollTrigger?.refresh();
+  };
+  const cached = readCache();
+  if (cached.length) paint(cached, false);
   const refresh = async () => {
+    if (!api) return;
     try {
-      const response = await fetch(`${api}/api/vk-feed`, { credentials: 'omit' });
+      const response = await fetch(`${api}/api/vk-feed`, { credentials: 'omit', cache: 'no-store' });
       if (!response.ok) throw new Error('Feed unavailable');
       const data = await response.json();
-      if (!data.configured || !Array.isArray(data.items)) throw new Error('Feed unavailable');
-      const latest = [...data.items].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,3);
-      for (const [index, section] of categories.entries()) {
-        const posts = latest.filter(post => post.category === (index ? 'tournaments' : 'news'));
-        section.hidden = !!latest.length && !posts.length;
-        const grid = section.querySelector('.vk-grid');
-        grid.replaceChildren();
-        section.querySelector('.vk-empty')?.remove();
-        for (const post of posts) {
-          const card = document.createElement('article'); card.className = 'vk-card';
-          const link = document.createElement('a');
-          try { const url = new URL(post.url); if (url.protocol === 'https:') link.href = url.href; } catch {}
-          link.target = '_blank'; link.rel = 'noopener noreferrer';
-          const picture = document.createElement('div'); picture.className = 'vk-image';
-          if (post.photo) {
-            try { const url = new URL(post.photo); if (url.protocol === 'https:') { const img = document.createElement('img'); img.src = url.href; img.alt = 'Фотография публикации'; img.loading = 'lazy'; picture.append(img); } } catch {}
-          }
-          if (!picture.childNodes.length) picture.textContent = 'Публикация клуба ВКонтакте';
-          const time = document.createElement('time'); time.dateTime = post.date; time.textContent = new Date(post.date).toLocaleDateString('ru-RU');
-          const text = document.createElement('p'); text.textContent = post.text || '';
-          const more = document.createElement('span'); more.className = 'text-link dark-link'; more.textContent = 'Оригинал публикации ↗';
-          link.append(picture,time,text,more); card.append(link); grid.append(card);
-        }
-        if (!posts.length && !section.hidden) { const empty = document.createElement('p'); empty.className = 'vk-empty'; empty.textContent = 'Публикации пока недоступны. Все новости можно посмотреть в сообществе ВКонтакте.'; section.append(empty); }
+      const items = data.configured && Array.isArray(data.items) ? data.items.filter(post => post && post.url && !Number.isNaN(new Date(post.date).getTime())) : [];
+      if (!items.length) throw new Error('Feed unavailable');
+      paint(items, true); saveCache(items);
+    } catch {
+      if (!document.querySelector('#news .vk-card')) {
+        if (cached.length) paint(cached, false);
+        else note.textContent = 'Лента временно недоступна. Посмотрите публикации в сообществе ВКонтакте.';
       }
-      note.textContent = 'Публикации сообщества клуба ВКонтакте. Обновление каждые 5 минут.';
-      window.ScrollTrigger?.refresh();
-    } catch { if (!document.querySelector('#news .vk-card')) note.textContent = 'Лента временно недоступна. Посмотрите публикации в сообществе ВКонтакте.'; }
+    }
   };
   refresh();
-  setInterval(() => { if (!document.hidden) refresh(); }, 300000);
+  setTimeout(refresh, 3000);
+  setInterval(() => { if (!document.hidden) refresh(); }, 60000);
 });
 </script>
     
