@@ -16,7 +16,7 @@
     <meta property="og:title" content="Успех — киокушинкай карате в Краснодарском крае">
     <meta property="og:description" content="Дисциплина. Характер. Уважение. Первый шаг на татами начинается здесь. Дети от 5 лет, пробные тренировки.">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261223-federation-stats">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261228-club-photos">
 <style>
 /* Совместимость с опубликованной старой таблицей стилей. */
 .footer .footer-main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr);align-items:start;gap:32px 55px;padding:55px 0 24px}
@@ -49,7 +49,7 @@
 </script>
 <script defer src="data/trainers.js?v=20261220-new-venues">
 </script>
-<script defer src="data/venues.js?v=20261220-new-venues"></script>
+<script defer src="data/venues.js?v=20261228-club-photos"></script>
 <script defer>
 /* Портреты доступны на Pages даже если файлы данных ещё старой версии. */
 document.addEventListener('DOMContentLoaded', () => {
@@ -112,10 +112,35 @@ document.addEventListener('DOMContentLoaded', () => {
     leaderPhoto.append(img);
   }
   document.querySelector('.leadership-verification')?.remove();
+  const covers = [
+    { image:'assets/images/dojo-training-poster.jpg', video:'assets/video/dojo-training.mp4', position:'50% 42%' },
+    { image:'assets/images/cover-self-work.jpg', position:'50% 40%' },
+    { image:'assets/images/cover-together.jpg', position:'50% 48%' },
+  ];
+  document.querySelectorAll('.cover-photo').forEach((figure, i) => {
+    const cover = covers[i], photo = figure.querySelector('.photo');
+    if (!cover || !photo) return;
+    if (!photo.querySelector('img')) {
+      const img = document.createElement('img'); img.src = cover.image; img.alt = window.USPEH_COVER?.[i]?.title || 'Фотография клуба'; img.loading = 'lazy'; img.style.objectPosition = cover.position;
+      img.addEventListener('load', () => photo.classList.add('is-loaded'));
+      photo.append(img);
+    }
+    if (cover.video && !photo.querySelector('video') && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      const clip = document.createElement('video'); clip.className = 'cover-video'; clip.muted = true; clip.defaultMuted = true; clip.loop = true; clip.playsInline = true; clip.preload = 'metadata'; clip.tabIndex = -1;
+      for (const [name, value] of [['muted',''],['loop',''],['playsinline',''],['webkit-playsinline',''],['aria-hidden','true']]) clip.setAttribute(name, value);
+      clip.poster = cover.image; clip.style.objectPosition = cover.position;
+      const source = document.createElement('source'); source.src = cover.video; source.type = 'video/mp4'; clip.append(source);
+      const reveal = () => clip.classList.add('is-playing');
+      clip.addEventListener('canplay', reveal); clip.addEventListener('playing', reveal);
+      clip.addEventListener('error', () => clip.remove(), true);
+      photo.append(clip);
+      new IntersectionObserver(entries => { if (entries[0].isIntersecting) clip.play().catch(() => {}); else clip.pause(); }, { threshold:.25 }).observe(photo);
+    }
+  });
 });
 </script>
 <script defer src="assets/js/venue-search.js?v=20261214-venues-clean"></script>
-<script defer src="assets/js/locations.js"></script>
+<script defer src="assets/js/locations.js?v=20261228-club-photos"></script>
 <script defer src="data/integrations.js?v=20261214-vk-live">
 </script>
 <script defer src="data/sisyphus.js"></script>
@@ -662,7 +687,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <span>Фото тренировки<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small>
 </span>
 </div>
-<img alt="Фото тренировки" loading="lazy" data-photo-slot="assets/images/training.webp">
+<img alt="Фото тренировки" loading="lazy" src="assets/images/training.jpg">
 </div>
 <span class="gallery-expand" aria-hidden="true">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -700,7 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <span>Фото на татами<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small>
 </span>
 </div>
-<img alt="Фото на татами" loading="lazy" data-photo-slot="assets/images/tatami.webp">
+<img alt="Фото на татами" loading="lazy" src="assets/images/tatami.jpg">
 </div>
 <span class="gallery-expand" aria-hidden="true">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -738,7 +763,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <span>Командное фото<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small>
 </span>
 </div>
-<img alt="Командное фото" loading="lazy" data-photo-slot="assets/images/team.webp">
+<img alt="Командное фото" loading="lazy" src="assets/images/team.jpg">
 </div>
 <span class="gallery-expand" aria-hidden="true">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -776,7 +801,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <span>Фото подготовки<small>МЕСТО ДЛЯ ФОТОГРАФИИ КЛУБА</small>
 </span>
 </div>
-<img alt="Фото подготовки" loading="lazy" data-photo-slot="assets/images/preparation.webp">
+<img alt="Фото подготовки" loading="lazy" src="assets/images/preparation.jpg">
 </div>
 <span class="gallery-expand" aria-hidden="true">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -791,7 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </figcaption>
 </figure>
 </div>
-<p class="gallery-footnote">Настоящие моменты клуба. Фотографии скоро появятся здесь.</p>
+<p class="gallery-footnote">Настоящие моменты клуба «Успех»: тренировки, татами, команда и подготовка.</p>
 </div>
 <dialog class="lightbox" aria-label="Просмотр фотографий">
 <button class="lightbox-close" aria-label="Закрыть фотографию">×</button>

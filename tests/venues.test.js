@@ -39,5 +39,13 @@ test('руководитель указан подтверждённым; фот
   assert.equal(data.USPEH_LEADERSHIP.image,'assets/images/Мамои Саманд.jpg');
   assert.equal(data.USPEH_LEADERSHIP.description,'');
   assert.equal(data.USPEH_COVER.length,3);
-  assert.ok(data.USPEH_COVER.every(p=>!p.image));
+  assert.deepEqual([...data.USPEH_COVER.map(p=>p.image)],[
+    'assets/images/dojo-training-poster.jpg',
+    'assets/images/cover-self-work.jpg',
+    'assets/images/cover-together.jpg',
+  ]);
+  for(const item of data.USPEH_COVER) assert.ok(fs.existsSync(new URL('../'+item.image,import.meta.url)),item.image);
+  assert.equal(data.USPEH_COVER[0].video,'assets/video/dojo-training.mp4');
+  assert.ok(fs.existsSync(new URL('../'+data.USPEH_COVER[0].video,import.meta.url)));
+  assert.ok(data.USPEH_COVER.slice(1).every(p=>!p.video));
 });

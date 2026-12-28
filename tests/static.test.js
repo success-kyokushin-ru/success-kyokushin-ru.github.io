@@ -24,6 +24,20 @@ test('футер содержит навигацию и рабочие спос�
   assert.match(footer, /href="tel:\+79189843572"/);
   assert.match(footer, /href="https:\/\/vk\.ru\/clubshinkropotkin"/);
 });
+test('три карточки Федерации оформлены в разделе о клубе, не перекрывая руководство', () => {
+  const section = html.slice(html.indexOf('<section id="about"'), html.indexOf('<section id="groups"'));
+  assert.equal((section.match(/class="federation-anniversary"/g) || []).length, 3);
+  assert.match(section, /class="federation-stats"/);
+  const leadership = html.slice(html.indexOf('<section id="leadership"'), html.indexOf('<section id="warrior"'));
+  assert.doesNotMatch(leadership, /federation-anniversary/);
+  assert.match(section, /<strong>23<\/strong><span>ГОДА<\/span>/);
+  assert.match(section, /<strong>22<\/strong><span>ЗАЛА<\/span>/);
+  assert.match(section, /<strong>12<\/strong><span>ТРЕНЕРОВ<\/span>/);
+  assert.match(section, /НАШЕЙ ФЕДЕРАЦИИ/);
+  const css = fs.readFileSync(new URL('../assets/css/styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\.federation-anniversary\{/);
+  assert.match(css, /\.federation-stats\{/);
+});
 test('расписание убрано с главной, счётчик не показывает выдуманное число', () => {
   assert.doesNotMatch(html, /id="schedule"|href="#schedule"|data\/schedule\.js/);
   assert.match(html, /id="visitor-count">Нет данных/);
@@ -66,6 +80,27 @@ test('страница подставляет опубликованные по�
   assert.match(html, /'mamoi-jamal':'джамал\.png'/);
   assert.match(html, /leaderPhoto\.append\(img\)/);
   assert.match(html, /photo\.append\(img\)/);
+});
+test('фотографии клуба стоят в галерее и обложке, ролик показывается только из предоставленного файла', () => {
+  const gallery = html.slice(html.indexOf('id="gallery"'), html.indexOf('id="news"'));
+  for (const file of ['training.jpg', 'tatami.jpg', 'team.jpg', 'preparation.jpg']) {
+    assert.ok(gallery.includes(`src="assets/images/${file}"`), file);
+    assert.ok(fs.existsSync(new URL(`../assets/images/${file}`, import.meta.url)), file);
+  }
+  assert.doesNotMatch(gallery, /data-photo-slot="assets\/images\/(?:training|tatami|team|preparation)\.webp"/);
+  assert.doesNotMatch(gallery, /Фотографии скоро появятся/);
+  assert.match(gallery, /class="gallery-footnote">[^<]*клуба «Успех»/);
+  for (const file of ['assets/images/dojo-training-poster.jpg', 'assets/images/cover-self-work.jpg', 'assets/images/cover-together.jpg', 'assets/video/dojo-training.mp4']) {
+    assert.ok(fs.existsSync(new URL('../' + file, import.meta.url)), file);
+  }
+  const venues = fs.readFileSync(new URL('../data/venues.js', import.meta.url), 'utf8');
+  for (const source of [venues, html]) assert.match(source, /image:'assets\/images\/dojo-training-poster\.jpg', video:'assets\/video\/dojo-training\.mp4'/);
+  const locations = fs.readFileSync(new URL('../assets/js/locations.js', import.meta.url), 'utf8');
+  assert.match(locations, /prefers-reduced-motion: reduce/);
+  assert.match(locations, /playsinline/);
+  const css = fs.readFileSync(new URL('../assets/css/styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\.cover-video\{/);
+  assert.match(css, /\.cover-video\.is-playing\{/);
 });
 test('все подключённые скрипты, стили, GIF и иконки локальные и существуют', () => {
   for (const [, path] of html.matchAll(/\s(?:src|href)="((?:assets|data)\/[^"#]+)"/g)) assert.ok(fs.existsSync(new URL('../' + decodeURIComponent(path), import.meta.url)), path);

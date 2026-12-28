@@ -34,7 +34,8 @@ window.USPEH_LEADERSHIP = {
   position:'50% 35%',
 };
 window.USPEH_COVER = [
-  { label:'В ЗАЛЕ / УСПЕХ', title:'Место, где растёт характер', image:'', position:'50% 50%' },
-  { label:'ТЕХНИКА / ДВИЖЕНИЕ', title:'Работа над собой', image:'', position:'50% 50%' },
-  { label:'КОМАНДА / ПОДДЕРЖКА', title:'Сильнее вместе', image:'', position:'50% 50%' },
+  // Для первого слота image служит постером, а video — зацикленным роликом без звука.
+  { label:'В ЗАЛЕ / УСПЕХ', title:'Место, где растёт характер', image:'assets/images/dojo-training-poster.jpg', video:'assets/video/dojo-training.mp4', position:'50% 42%' },
+  { label:'ТЕХНИКА / ДВИЖЕНИЕ', title:'Работа над собой', image:'assets/images/cover-self-work.jpg', position:'50% 40%' },
+  { label:'КОМАНДА / ПОДДЕРЖКА', title:'Сильнее вместе', image:'assets/images/cover-together.jpg', position:'50% 48%' },
 ];
